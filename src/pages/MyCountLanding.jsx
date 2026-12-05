@@ -11,7 +11,6 @@ import {
   Plus,
   UsersRound,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import ContactForm from "@/components/ContactForm";
 import { SITE } from "@/lib/site";
 import "./MyCountLanding.css";
@@ -113,14 +112,14 @@ export default function MyCountLanding() {
     <div dir="rtl" className="mycount-landing">
       <div className="mycount-intro">
         <header className="mycount-wrap mycount-nav">
-          <Link to="/" dir="ltr" className="mycount-brand" aria-label="AllInCenter בשיתוף MyCount">
+          <div dir="ltr" className="mycount-brand">
             <img src="/assets/allincenter-icon-clear.png" width="29" height="15" alt="" />
             <strong>AllInCenter</strong>
             <span className="mycount-brand__separator" aria-hidden="true">×</span>
             <span>MyCount</span>
-          </Link>
-          <a className="mycount-nav__cta" href="#mycount-demo">
-            לתיאום הדגמה <ArrowDownLeft size={15} aria-hidden="true" />
+          </div>
+          <a className="mycount-nav__cta" href="#mycount-contact">
+            יצירת קשר <ArrowDownLeft size={15} aria-hidden="true" />
           </a>
         </header>
 
@@ -133,14 +132,9 @@ export default function MyCountLanding() {
                 הלקוחות בוחרים תור בקישור שלכם. היומן מתעדכן אוטומטית, ותורים, תזכורות
                 ופרטי לקוחות מנוהלים ממקום אחד.
               </p>
-              <div className="mycount-hero__actions">
-                <a className="mycount-button" href="#mycount-demo">
-                  לתיאום הדגמה <ArrowLeft size={18} aria-hidden="true" />
-                </a>
-                <Link className="mycount-demo-link" to="/demo/appointments/booking">
-                  צפו בתהליך ההזמנה <ArrowDownLeft size={16} aria-hidden="true" />
-                </Link>
-              </div>
+              <a className="mycount-button" href="#mycount-contact">
+                השאירו פרטים <ArrowLeft size={18} aria-hidden="true" />
+              </a>
               <div className="mycount-price">
                 <strong>900 ₪ לשנה</strong>
                 <span>ללא עלות הקמה · כולל שירות ותמיכה</span>
@@ -160,13 +154,12 @@ export default function MyCountLanding() {
             </div>
           </section>
 
-          <section className="mycount-contact-shell" id="mycount-demo" aria-labelledby="mycount-demo-title">
+          <section className="mycount-contact-shell" id="mycount-contact" aria-labelledby="mycount-contact-title">
             <div className="mycount-wrap mycount-contact">
               <div className="mycount-contact__copy">
-                <p className="mycount-kicker">הדגמה ללא התחייבות</p>
-                <h2 id="mycount-demo-title">נראה לכם איך זה עובד.</h2>
+                <h2 id="mycount-contact-title">בואו נדבר על העסק שלכם.</h2>
                 <p className="mycount-contact__description">
-                  השאירו פרטים ונראה לכם איך לקוחות קובעים תור ואיך אתם מנהלים אותו ביומן.
+                  השאירו פרטים ונחזור אליכם לשיחה על מערכת ניהול התורים.
                 </p>
                 <div className="mycount-referral">
                   <Link2 size={17} aria-hidden="true" />
@@ -180,8 +173,8 @@ export default function MyCountLanding() {
                   defaultInterest="ניהול קליניקה ותורים"
                   hideInterest
                   hideMessage
-                  submitLabel="בקשו הדגמה"
-                  successBody="קיבלנו את הפרטים ונחזור אליכם לתיאום הדגמה."
+                  submitLabel="שליחת פנייה"
+                  successBody="קיבלנו את הפנייה ונחזור אליכם בהקדם."
                 />
               </div>
             </div>
@@ -190,7 +183,6 @@ export default function MyCountLanding() {
 
         <footer className="mycount-footer-shell">
           <div className="mycount-wrap mycount-footer">
-            <Link className="mycount-footer__product" to="/appointment-management">עוד על מערכת ניהול התורים</Link>
             <a href={`tel:${SITE.phoneIntl}`} dir="ltr">{SITE.phoneDisplay}</a>
             <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>
           </div>
