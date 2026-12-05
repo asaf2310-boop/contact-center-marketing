@@ -154,7 +154,10 @@ for (const url of prerenderPaths) {
     needles.push("050-267-7765", "info@allincenter.co.il");
   }
   if (url === "/mycount") {
-    needles.push('name="robots" content="noindex, nofollow"', "MYCOUNT", "בקשו הדגמה");
+    needles.push('name="robots" content="noindex, nofollow"', "MYCOUNT", "שליחת פנייה");
+    if (/הדגמ|href="[^"]*\/demo\//.test(html)) {
+      fail(`${relative} must offer contact without demo links or copy`);
+    }
   }
   assertContains(html, needles, relative);
   if (isProductDemo && /ofirbaby/i.test(html)) {

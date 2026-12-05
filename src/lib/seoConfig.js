@@ -152,7 +152,7 @@ export const routeSeo = {
   },
   "/mycount": {
     title: "מערכת ניהול תורים לעסקים | AllInCenter × MyCount",
-    description: "קביעת תורים אונליין, יומן ותזכורות לעסקים. לתיאום הדגמה של מערכת ניהול התורים של AllInCenter.",
+    description: "קביעת תורים אונליין, יומן ותזכורות לעסקים. השאירו פרטים ליצירת קשר עם AllInCenter.",
     canonical: `${SITE.url}/mycount`,
     robots: "noindex, nofollow",
     ogImage: SITE.logo,

@@ -2,7 +2,6 @@
   --mycount-dark: #131022;
   --mycount-ink: #211934;
   --mycount-muted: #61596f;
-  --mycount-violet: #55379d;
   --mycount-lavender: #d7c6ff;
   --mycount-line: #e6e0ed;
 
@@ -125,24 +124,13 @@
   line-height: 1.72;
 }
 
-.mycount-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 13px 22px;
-}
-
-.mycount-button,
-.mycount-demo-link {
+.mycount-button {
   display: inline-flex;
   min-height: 49px;
   align-items: center;
   justify-content: center;
   gap: 9px;
   font-weight: 740;
-}
-
-.mycount-button {
   padding-inline: 18px;
   border: 1px solid #f0e5ff75;
   border-radius: 10px;
@@ -152,16 +140,6 @@
 }
 
 .mycount-button:hover { background: #f0e6ff; }
-
-.mycount-demo-link {
-  color: #e6dcfa;
-  font-size: 14px;
-}
-
-.mycount-demo-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
 
 .mycount-price {
   display: flex;
@@ -434,8 +412,6 @@
   padding-block: clamp(48px, 6.3vw, 93px);
 }
 
-.mycount-contact .mycount-kicker { color: var(--mycount-violet); }
-
 .mycount-contact h2 {
   max-width: 390px;
   font-size: clamp(34px, 4.35vw, 57px);
@@ -507,7 +483,7 @@
   box-shadow: 0 0 0 3px #7753b222;
 }
 
-.mycount-contact .contact-form__consent input { accent-color: var(--mycount-violet); }
+.mycount-contact .contact-form__consent input { accent-color: #55379d; }
 .mycount-contact .contact-form__note { color: var(--mycount-muted); }
 
 .mycount-contact .contact-form__submit {
@@ -545,7 +521,6 @@
   font-size: 14px;
 }
 
-.mycount-footer__product { margin-inline-end: auto; font-weight: 700; }
 .mycount-footer a:hover { text-decoration: underline; }
 
 @media (max-width: 1040px) {
@@ -580,9 +555,7 @@
   .mycount-hero h1 { font-size: clamp(40px, 11vw, 62px); }
   .mycount-kicker { margin-bottom: 11px; font-size: 13px; }
   .mycount-hero__description { margin-block: 14px 18px; }
-  .mycount-hero__actions { gap: 6px 11px; }
   .mycount-button { padding-inline: 12px; }
-  .mycount-demo-link { gap: 3px; font-size: 13px; }
   .mycount-price { margin-top: 15px; }
   .mycount-product { padding-block: 13px 21px; border-radius: 16px; }
   .mycount-product__window { grid-template-columns: minmax(0, 1fr); border-radius: 10px; }
@@ -608,7 +581,6 @@
   .mycount-feature + .mycount-feature { border-top: 1px solid #ffffff20; }
   .mycount-contact { gap: 21px; padding-block: 34px 36px; }
   .mycount-contact__description { margin-block: 11px 14px; }
-  .mycount-footer__product { flex-basis: 100%; }
 }
 
 @media (max-width: 420px) {
