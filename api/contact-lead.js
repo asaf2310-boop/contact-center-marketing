@@ -69,8 +69,24 @@ export default async function handler(req, res) {
   const phone = clean(body.phone, 20);
   const email = clean(body.email, 254).toLowerCase();
   const interest = clean(body.interest, 100);
-  const message = clean(body.message, 2000);
-  const pageUrl = clean(body.pageUrl, 1000);
+  const isMyCountReferral = body.referralCode === "MYCOUNT";
+  const referralNote = "קוד הפניה: MYCOUNT";
+  const submittedMessage = clean(body.message, 2000);
+  // The CRM retains the activity description for repeat submissions as well.
+  const message = isMyCountReferral
+    ? [referralNote, submittedMessage].filter(Boolean).join("\n\n").slice(0, 2000)
+    : submittedMessage;
+  const pageUrl = isMyCountReferral
+    ? "https://www.allincenter.co.il/mycount"
+    : clean(body.pageUrl, 1000);
+  const utm = isMyCountReferral
+    ? { source: "mycount", medium: "referral", campaign: "MYCOUNT" }
+    : {
+        source: clean(body.utm?.source, 200) || undefined,
+        medium: clean(body.utm?.medium, 200) || undefined,
+        campaign: clean(body.utm?.campaign, 200) || undefined,
+        content: clean(body.utm?.content, 200) || undefined,
+      };
   const phoneDigits = phone.replace(/\D/g, "");
 
   if (
@@ -109,12 +125,7 @@ export default async function handler(req, res) {
         interest: interest || undefined,
         message: message || undefined,
         pageUrl: pageUrl || undefined,
-        utm: {
-          source: clean(body.utm?.source, 200) || undefined,
-          medium: clean(body.utm?.medium, 200) || undefined,
-          campaign: clean(body.utm?.campaign, 200) || undefined,
-          content: clean(body.utm?.content, 200) || undefined,
-        },
+        utm,
       }),
       signal: AbortSignal.timeout(10_000),
     });

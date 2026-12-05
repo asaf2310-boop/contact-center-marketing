@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import MarketingHome from "@/pages/MarketingHome";
 import LandingLeads from "@/pages/LandingLeads";
+import MyCountLanding from "@/pages/MyCountLanding";
 import Pricing from "@/pages/Pricing";
 import AiConsulting from "@/pages/AiConsulting";
 import About from "@/pages/About";
@@ -47,6 +48,7 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<MarketingHome />} />
         <Route path="/lp" element={<LandingLeads />} />
+        <Route path="/mycount" element={<MyCountLanding />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/allincenter-pelecard" element={<Navigate to="/pricing" replace />} />
         <Route path="/pelecard" element={<Navigate to="/pricing" replace />} />

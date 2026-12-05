@@ -153,6 +153,9 @@ for (const url of prerenderPaths) {
   } else {
     needles.push("050-267-7765", "info@allincenter.co.il");
   }
+  if (url === "/mycount") {
+    needles.push('name="robots" content="noindex, nofollow"', "MYCOUNT", "בקשו הדגמה");
+  }
   assertContains(html, needles, relative);
   if (isProductDemo && /ofirbaby/i.test(html)) {
     fail(`${relative} must not mention OFIRBABY`);
@@ -227,8 +230,10 @@ const landingPage = fs.readFileSync(path.join(dist, "lp", "index.html"), "utf8")
 if (!landingPage.includes('name="robots" content="noindex, follow"')) {
   fail("dist/lp/index.html must be noindex, follow");
 }
-if (sitemap.includes("https://www.allincenter.co.il/lp</loc>")) {
-  fail("sitemap.xml must not include the campaign landing page /lp");
+for (const campaignPath of ["/lp", "/mycount"]) {
+  if (sitemap.includes(`https://www.allincenter.co.il${campaignPath}</loc>`)) {
+    fail(`sitemap.xml must not include the campaign landing page ${campaignPath}`);
+  }
 }
 if (sitemap.includes("/demo/appointments")) {
   fail("sitemap.xml must not include appointment demo routes");

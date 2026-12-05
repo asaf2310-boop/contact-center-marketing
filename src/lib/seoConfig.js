@@ -150,6 +150,15 @@ export const routeSeo = {
     twitterCard: "summary",
     jsonLd: graph(),
   },
+  "/mycount": {
+    title: "מערכת ניהול תורים לעסקים | AllInCenter × MyCount",
+    description: "קביעת תורים אונליין, יומן ותזכורות לעסקים. לתיאום הדגמה של מערכת ניהול התורים של AllInCenter.",
+    canonical: `${SITE.url}/mycount`,
+    robots: "noindex, nofollow",
+    ogImage: SITE.logo,
+    twitterCard: "summary",
+    jsonLd: graph(),
+  },
   "/pricing": {
     title: "מחירון AllInCenter | מערכות ניהול וזימון תורים לעסקים",
     description: "חבילות שנתיות של AllInCenter למערכות זימון תורים ולבניית אתר לעסקים — בלי עלות הקמה.",
