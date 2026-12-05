@@ -47,11 +47,13 @@ function getAttribution(defaultSource) {
 
 export default function ContactForm({
   source,
+  referralCode,
   submitLabel,
   defaultInterest,
   compact = false,
   showRole = false,
   hideInterest = false,
+  hideMessage = false,
   emailRequired = false,
   businessNameLabel,
   messageLabel,
@@ -71,13 +73,17 @@ export default function ContactForm({
 
   async function submit(event) {
     event.preventDefault();
+    if (status === "sending") return;
     setStatus("sending");
 
     try {
       const response = await fetch("/api/contact-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildLeadPayload(form, source, { includeRole: showRole })),
+        body: JSON.stringify({
+          ...buildLeadPayload(form, source, { includeRole: showRole }),
+          referralCode,
+        }),
       });
 
       if (!response.ok) throw new Error("Submission failed");
@@ -113,7 +119,7 @@ export default function ContactForm({
   }
 
   return (
-    <form className={`contact-form${compact ? " contact-form--compact" : ""}`} onSubmit={submit}>
+    <form className={`contact-form${compact ? " contact-form--compact" : ""}`} method="post" onSubmit={submit}>
       <div className="contact-form__grid">
         <label className={compact ? "contact-form__wide" : undefined}>
           <span>שם מלא *</span>
@@ -222,7 +228,7 @@ export default function ContactForm({
           </label>
         )}
 
-        {!compact ? (
+        {!compact && !hideMessage ? (
           <label className="contact-form__wide">
             <span>{messageLabel || "ספרו לנו בקצרה על הצורך"}{showRole ? " *" : ""}</span>
             <textarea
