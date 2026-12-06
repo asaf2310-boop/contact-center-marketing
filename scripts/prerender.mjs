@@ -153,6 +153,9 @@ for (const url of prerenderPaths) {
   } else {
     needles.push("050-267-7765", "info@allincenter.co.il");
   }
+  if (url === "/pclink") {
+    needles.push('name="robots" content="noindex, nofollow"', "PCLINK", "שליחת פנייה");
+  }
   if (url === "/mycount") {
     needles.push('name="robots" content="noindex, nofollow"', "MYCOUNT", "שליחת פנייה");
     if (/הדגמ|href="[^"]*\/demo\//.test(html)) {
@@ -233,7 +236,7 @@ const landingPage = fs.readFileSync(path.join(dist, "lp", "index.html"), "utf8")
 if (!landingPage.includes('name="robots" content="noindex, follow"')) {
   fail("dist/lp/index.html must be noindex, follow");
 }
-for (const campaignPath of ["/lp", "/mycount"]) {
+for (const campaignPath of ["/lp", "/mycount", "/pclink"]) {
   if (sitemap.includes(`https://www.allincenter.co.il${campaignPath}</loc>`)) {
     fail(`sitemap.xml must not include the campaign landing page ${campaignPath}`);
   }

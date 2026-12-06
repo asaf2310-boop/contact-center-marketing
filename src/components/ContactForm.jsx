@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AlertCircle, ArrowLeft, CheckCircle2, LoaderCircle } from "lucide-react";
 import { trackLead } from "@/lib/fbpixel";
 import { isDemoRequestForm, trackGoogleLead } from "@/lib/analytics";
@@ -50,6 +50,10 @@ export default function ContactForm({
   referralCode,
   submitLabel,
   defaultInterest,
+  selectedInterest,
+  interestOptions,
+  requireInterest = false,
+  onInterestChange,
   compact = false,
   showRole = false,
   hideInterest = false,
@@ -64,10 +68,14 @@ export default function ContactForm({
 } = {}) {
   const [form, setForm] = useState(() => buildInitialForm(defaultInterest));
   const [status, setStatus] = useState("idle");
+  useEffect(() => {
+    if (selectedInterest !== undefined) setForm((current) => ({ ...current, interest: selectedInterest }));
+  }, [selectedInterest]);
 
   function updateField(event) {
     const { name, value, type, checked } = event.target;
     setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
+    if (name === "interest") onInterestChange?.(value);
     if (status !== "idle") setStatus("idle");
   }
 
@@ -200,10 +208,12 @@ export default function ContactForm({
           <input type="hidden" name="interest" value={form.interest} />
         ) : (
           <label className="contact-form__wide">
-            <span>{compact ? "סוג העסק (אופציונלי)" : "מה מעניין אותך?"}</span>
-            <select name="interest" value={form.interest} onChange={updateField}>
+            <span>{requireInterest ? "איזו מערכת מעניינת אותך? *" : compact ? "סוג העסק (אופציונלי)" : "מה מעניין אותך?"}</span>
+            <select name="interest" value={form.interest} onChange={updateField} required={requireInterest}>
               <option value="">{compact ? "בחרו סוג עסק" : "בחרו מערכת או צורך"}</option>
-              {compact ? (
+              {interestOptions ? interestOptions.map((option) => (
+                <option key={option} value={option}>{option}</option>
+              )) : compact ? (
                 <>
                   <option value="יופי וטיפוח">יופי וטיפוח</option>
                   <option value="מספרה">מספרה</option>

@@ -58,6 +58,14 @@
       "destination": "/lp/index.html"
     },
     {
+      "source": "/pclink",
+      "destination": "/pclink/index.html"
+    },
+    {
+      "source": "/pclink/",
+      "destination": "/pclink/index.html"
+    },
+    {
       "source": "/mycount",
       "destination": "/mycount/index.html"
     },

@@ -69,18 +69,20 @@ export default async function handler(req, res) {
   const phone = clean(body.phone, 20);
   const email = clean(body.email, 254).toLowerCase();
   const interest = clean(body.interest, 100);
-  const isMyCountReferral = body.referralCode === "MYCOUNT";
-  const referralNote = "קוד הפניה: MYCOUNT";
+  const referralCode = ["MYCOUNT", "PCLINK"].includes(body.referralCode)
+    ? body.referralCode
+    : null;
+  const referralNote = referralCode ? `קוד הפניה: ${referralCode}` : null;
   const submittedMessage = clean(body.message, 2000);
   // The CRM retains the activity description for repeat submissions as well.
-  const message = isMyCountReferral
+  const message = referralCode
     ? [referralNote, submittedMessage].filter(Boolean).join("\n\n").slice(0, 2000)
     : submittedMessage;
-  const pageUrl = isMyCountReferral
-    ? "https://www.allincenter.co.il/mycount"
+  const pageUrl = referralCode
+    ? `https://www.allincenter.co.il/${referralCode.toLowerCase()}`
     : clean(body.pageUrl, 1000);
-  const utm = isMyCountReferral
-    ? { source: "mycount", medium: "referral", campaign: "MYCOUNT" }
+  const utm = referralCode
+    ? { source: referralCode.toLowerCase(), medium: "referral", campaign: referralCode }
     : {
         source: clean(body.utm?.source, 200) || undefined,
         medium: clean(body.utm?.medium, 200) || undefined,
@@ -95,6 +97,11 @@ export default async function handler(req, res) {
     phoneDigits.length < 9 ||
     phoneDigits.length > 15
   ) {
+    return res.status(400).json({ error: "validation_failed" });
+  }
+  if (referralCode === "PCLINK" && ![
+    "מערכת ניהול תורים", "מערכת ניהול עובדים", "מערכת מלאי ו-PriceGuard",
+  ].includes(interest)) {
     return res.status(400).json({ error: "validation_failed" });
   }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
