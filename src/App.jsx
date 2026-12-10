@@ -4,6 +4,7 @@ import MarketingHome from "@/pages/MarketingHome";
 import LandingLeads from "@/pages/LandingLeads";
 import MyCountLanding from "@/pages/MyCountLanding";
 import PcLinkLanding from "@/pages/PcLinkLanding";
+import InfinesLanding from "@/pages/InfinesLanding";
 import Pricing from "@/pages/Pricing";
 import AiConsulting from "@/pages/AiConsulting";
 import About from "@/pages/About";
@@ -51,6 +52,7 @@ export function AppRoutes() {
         <Route path="/lp" element={<LandingLeads />} />
         <Route path="/mycount" element={<MyCountLanding />} />
         <Route path="/pclink" element={<PcLinkLanding />} />
+        <Route path="/infines" element={<InfinesLanding />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/allincenter-pelecard" element={<Navigate to="/pricing" replace />} />
         <Route path="/pelecard" element={<Navigate to="/pricing" replace />} />

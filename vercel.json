@@ -66,6 +66,14 @@
       "destination": "/pclink/index.html"
     },
     {
+      "source": "/infines",
+      "destination": "/infines/index.html"
+    },
+    {
+      "source": "/infines/",
+      "destination": "/infines/index.html"
+    },
+    {
       "source": "/mycount",
       "destination": "/mycount/index.html"
     },

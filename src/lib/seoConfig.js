@@ -168,6 +168,15 @@ export const routeSeo = {
     twitterCard: "summary",
     jsonLd: graph(),
   },
+  "/infines": {
+    title: "מערכות ניהול לעסקים | AllInCenter × INFINES",
+    description: "מערכת לניהול תורים, עובדים או מלאי עם בקרת מחירי ספקים. בחרו מערכת והשאירו פרטים ליצירת קשר.",
+    canonical: `${SITE.url}/infines`,
+    robots: "noindex, nofollow",
+    ogImage: SITE.logo,
+    twitterCard: "summary",
+    jsonLd: graph(),
+  },
   "/pricing": {
     title: "מחירון AllInCenter | מערכות ניהול וזימון תורים לעסקים",
     description: "חבילות שנתיות של AllInCenter למערכות זימון תורים ולבניית אתר לעסקים — בלי עלות הקמה.",
