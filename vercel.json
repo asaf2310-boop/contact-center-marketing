@@ -94,6 +94,22 @@
       "destination": "/infines/index.html"
     },
     {
+      "source": "/ics",
+      "destination": "/ics/index.html"
+    },
+    {
+      "source": "/ics/",
+      "destination": "/ics/index.html"
+    },
+    {
+      "source": "/tzcomp",
+      "destination": "/tzcomp/index.html"
+    },
+    {
+      "source": "/tzcomp/",
+      "destination": "/tzcomp/index.html"
+    },
+    {
       "source": "/mycount",
       "destination": "/mycount/index.html"
     },
