@@ -69,7 +69,7 @@ export default async function handler(req, res) {
   const phone = clean(body.phone, 20);
   const email = clean(body.email, 254).toLowerCase();
   const interest = clean(body.interest, 100);
-  const referralCode = ["MYCOUNT", "PCLINK", "INFINES"].includes(body.referralCode)
+  const referralCode = ["MYCOUNT", "PCLINK", "INFINES", "ICS", "TZCOMP"].includes(body.referralCode)
     ? body.referralCode
     : null;
   const referralNote = referralCode ? `קוד הפניה: ${referralCode}` : null;
@@ -99,7 +99,7 @@ export default async function handler(req, res) {
   ) {
     return res.status(400).json({ error: "validation_failed" });
   }
-  if (["PCLINK", "INFINES"].includes(referralCode) && ![
+  if (["PCLINK", "INFINES", "ICS", "TZCOMP"].includes(referralCode) && ![
     "מערכת ניהול תורים", "מערכת ניהול עובדים", "מערכת מלאי ו-PriceGuard",
   ].includes(interest)) {
     return res.status(400).json({ error: "validation_failed" });
