@@ -5,17 +5,18 @@ const media = {
   "restaurant-reservation-system": ["home-restaurant-dashboard.jpg", "לוח הבקרה של מערכת ההזמנות למסעדות"],
   "ai-automation-small-business": ["guide-ai-editorial.webp", "המחשה רעיונית של פנייה, מיון והעברה לטיפול"],
   "seo-ai-visibility-business": ["guide-seo-editorial.webp", "המחשה רעיונית של שכבות מידע באתר וגילוי בחיפוש"],
+  "year-end-inventory-count": ["optistock/optistock-receiving.webp", "קליטת סחורה במערכת מלאי, עם בדיקה לפני אישור (OptiStock, נתוני הדגמה)", 1440, 1298],
 };
-function Screenshot({ file, caption, hero = false, conceptual = false }) {
+function Screenshot({ file, caption, hero = false, conceptual = false, width, height }) {
   return <figure className={`ge-media ${conceptual ? "ge-media-concept" : "ge-media-product"}`}>
     <div className="ge-media-label" aria-hidden="true">AllInCenter <span>{conceptual ? "EDITORIAL / מדריך מעשי" : "מבט מתוך המערכת"}</span></div>
-    <a href={`/assets/${file}`} target="_blank" rel="noreferrer" aria-label={`${caption} — פתיחת התמונה המלאה`}><img src={`/assets/${file}`} alt={caption} width={conceptual ? 1200 : file === "home-appointment-ui.jpg" ? 1440 : 1920} height={conceptual ? 800 : 1080} loading={hero ? "eager" : "lazy"} decoding="async" /></a>
+    <a href={`/assets/${file}`} target="_blank" rel="noreferrer" aria-label={`${caption} — פתיחת התמונה המלאה`}><img src={`/assets/${file}`} alt={caption} width={width || (conceptual ? 1200 : file === "home-appointment-ui.jpg" ? 1440 : 1920)} height={height || (conceptual ? 800 : 1080)} loading={hero ? "eager" : "lazy"} decoding="async" /></a>
     <figcaption>{caption}</figcaption>
   </figure>;
 }
 export default function GuideVisual({ slug }) {
-  const [file, caption] = media[slug];
-  return <Screenshot file={file} caption={caption} hero conceptual={slug.startsWith("ai-") || slug.startsWith("seo-")} />;
+  const [file, caption, width, height] = media[slug];
+  return <Screenshot file={file} caption={caption} hero width={width} height={height} conceptual={slug.startsWith("ai-") || slug.startsWith("seo-")} />;
 }
 function Flow({ steps, label, layers = false }) {
   return <div className={`ge-flow ${layers ? "ge-layers" : ""}`} aria-label={label}>

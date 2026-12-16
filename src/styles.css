@@ -6699,3 +6699,10 @@ p {
 .ai-problem__guide a, .svc-item__guide { color: inherit; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
 .svc-item__guide { display: block; margin-top: 14px; font-size: .95rem; }
 .ai-problem__guide { margin-top: 14px; }
+
+/* OptiStock (optical-store inventory, pre-launch) */
+.optistock-hero__visual { display: block; }
+.optistock-shot { margin: 0; }
+.optistock-shot img { display: block; width: 100%; height: auto; border: 1px solid #e6dccf; border-radius: 18px; box-shadow: 0 14px 34px rgba(60, 34, 14, .14); background: #f7f1ea; }
+.optistock-shot figcaption { margin-top: 10px; color: #6b6178; font-size: .9rem; }
+.optistock-soon { margin-top: 28px; }
