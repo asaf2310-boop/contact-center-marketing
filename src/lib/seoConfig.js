@@ -4,6 +4,8 @@ import { appointmentFaqs } from "@/data/appointmentFaqs";
 import { restaurantFaqs } from "@/data/restaurantFaqs";
 import { appointmentGuideFaqs } from "@/data/appointmentGuideFaq";
 import { aiConsultingFaqs } from "@/data/aiConsultingFaqs";
+import { optistockFaqs } from "@/data/optistockFaq";
+import { getGuideBySlug } from "@/data/guides";
 
 const orgId = `${SITE.url}/#organization`;
 const websiteId = `${SITE.url}/#website`;
@@ -102,11 +104,37 @@ function graph(extra = []) {
   };
 }
 
-function articleSeo({ path, title, description, breadcrumbName, faq }) {
+// Per-page 1200x630 share images live in public/assets/og (generated from the brand logo and Heebo).
+// /ai keeps the founder photo on purpose.
+const OG_IMAGES = {
+  "/": "home",
+  "/pricing": "pricing",
+  "/systems": "systems",
+  "/services": "services",
+  "/about": "about",
+  "/appointment-management": "appointment-management",
+  "/appointment-system-therapists-clinics": "appointment-system-therapists-clinics",
+  "/restaurant-reservations": "restaurant-reservations",
+  "/inventory-management": "inventory-management",
+  "/optistock": "optistock",
+  "/guides": "guides",
+  "/guides/how-to-choose-appointment-system": "guide-how-to-choose-appointment-system",
+  "/guides/restaurant-reservation-system": "guide-restaurant-reservation-system",
+  "/guides/ai-automation-small-business": "guide-ai-automation-small-business",
+  "/guides/seo-ai-visibility-business": "guide-seo-ai-visibility-business",
+  "/guides/year-end-inventory-count": "guide-year-end-inventory-count",
+  "/google-ai-visibility": "google-ai-visibility",
+};
+
+function ogImageFor(path) {
+  return OG_IMAGES[path] ? `${SITE.url}/assets/og/${OG_IMAGES[path]}.jpg` : SITE.logo;
+}
+
+function articleSeo({ path, title, description, breadcrumbName, faq, dateModified }) {
   const url = `${SITE.url}${path}`;
   const extra = [
     { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
-    { "@type": "Article", "@id": `${url}#article`, headline: title, description, mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language },
+    { "@type": "Article", "@id": `${url}#article`, headline: title, description, mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language, ...(dateModified ? { dateModified } : {}) },
     { "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [
       { "@type": "ListItem", position: 1, name: "AllInCenter", item: `${SITE.url}/` },
       { "@type": "ListItem", position: 2, name: "מרכז הידע", item: `${SITE.url}/guides` },
@@ -124,8 +152,8 @@ function articleSeo({ path, title, description, breadcrumbName, faq }) {
     title: `${title} | AllInCenter`,
     description,
     canonical: url,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor(path),
+    twitterCard: "summary_large_image",
     jsonLd: graph(extra),
   };
 }
@@ -136,8 +164,8 @@ export const routeSeo = {
     description:
       "AllInCenter מספקת מערכות ניהול מותאמות לעסקים בישראל, כולל זימון תורים, ניהול לקוחות, אוטומציה ו-AI לעסקים, לידים ותהליכים עסקיים.",
     canonical: `${SITE.url}/`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([websiteSchema, ...serviceGraph()]),
   },
   "/lp": {
@@ -181,8 +209,8 @@ export const routeSeo = {
     title: "מחירון AllInCenter | מערכות ניהול וזימון תורים לעסקים",
     description: "חבילות שנתיות של AllInCenter למערכות זימון תורים ולבניית אתר לעסקים — בלי עלות הקמה.",
     canonical: `${SITE.url}/pricing`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/pricing"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       {
         "@type": "SoftwareApplication",
@@ -246,7 +274,7 @@ export const routeSeo = {
   "/systems": {
     title: "מערכות AllInCenter | מערכות ניהול לעסקים",
     description: "הכירו את מערכות AllInCenter: מערכת ניהול תורים, מערכת הזמנות למסעדות ומוקד חכם — מערכות ניהול פעילות בעברית ובהתאמה לעסק.",
-    canonical: `${SITE.url}/systems`, ogImage: SITE.logo, twitterCard: "summary",
+    canonical: `${SITE.url}/systems`, ogImage: ogImageFor("/systems"), twitterCard: "summary_large_image",
     jsonLd: graph([
       { "@type":"WebPage", "@id":`${SITE.url}/systems#webpage`, url:`${SITE.url}/systems`, name:"מערכות AllInCenter", inLanguage:SITE.language, isPartOf:{"@id":websiteId} },
       { "@type":"BreadcrumbList", "@id":`${SITE.url}/systems#breadcrumb`, itemListElement:[{"@type":"ListItem",position:1,name:"דף הבית",item:`${SITE.url}/`},{"@type":"ListItem",position:2,name:"מערכות",item:`${SITE.url}/systems`}] },
@@ -261,7 +289,7 @@ export const routeSeo = {
   "/services": {
     title: "שירותי AllInCenter לעסקים | פיתוח, אוטומציה ו-AI",
     description: "שירותי AllInCenter לעסקים: מערכות תורים והזמנות, בניית ושיפור אתרים, SEO, וחיבור ל‑WhatsApp ולאוטומציות.",
-    canonical: `${SITE.url}/services`, ogImage: SITE.logo, twitterCard: "summary",
+    canonical: `${SITE.url}/services`, ogImage: ogImageFor("/services"), twitterCard: "summary_large_image",
     jsonLd: graph([
       { "@type":"WebPage", "@id":`${SITE.url}/services#webpage`, url:`${SITE.url}/services`, name:"שירותי AllInCenter לעסקים", inLanguage:SITE.language, isPartOf:{"@id":websiteId} },
       { "@type":"BreadcrumbList", "@id":`${SITE.url}/services#breadcrumb`, itemListElement:[{"@type":"ListItem",position:1,name:"דף הבית",item:`${SITE.url}/`},{"@type":"ListItem",position:2,name:"שירותים",item:`${SITE.url}/services`}] },
@@ -278,8 +306,8 @@ export const routeSeo = {
     description:
       "AllInCenter היא חברה ישראלית שמפתחת מערכות ניהול תורים, הזמנות למסעדות, אוטומציה ו‑AI לעסקים בישראל — בהובלת אסף אריאלי.",
     canonical: `${SITE.url}/about`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/about"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       {
         "@type": "AboutPage",
@@ -300,8 +328,8 @@ export const routeSeo = {
     description:
       "מערכת לניהול תורים אונליין לעסק: הלקוחות קובעים תור, ואתם מנהלים יומן, לקוחות ותזכורות במקום אחד. 900 ₪ לשנה, ללא עלות הקמה. אפשר לחבר WhatsApp.",
     canonical: `${SITE.url}/appointment-management`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/appointment-management"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       {
         "@type": "WebPage",
@@ -353,8 +381,8 @@ export const routeSeo = {
     description:
       "מערכת זימון תורים למטפלים וקליניקות שמאפשרת ללקוחות לקבוע תור אונליין, לנהל זמינות ויומן תורים ולהפחית את ההתעסקות בקביעת פגישות.",
     canonical: `${SITE.url}/appointment-system-therapists-clinics`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/appointment-system-therapists-clinics"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       {
         "@type": "WebPage",
@@ -412,8 +440,8 @@ export const routeSeo = {
     description:
       "איך עובדות הזמנות אונליין למסעדה? האורח מזמין שולחן לפי סועדים, שעה ואזור ישיבה, והצוות מנהל הזמנות ומפת שולחנות בעברית. מחיר לפי התאמה, לבקשת הצעה.",
     canonical: `${SITE.url}/restaurant-reservations`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/restaurant-reservations"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       {
         "@type": "WebPage",
@@ -456,8 +484,8 @@ export const routeSeo = {
     description:
       "Stock היא מערכת של AllInCenter לניהול מלאי לעסקים קטנים ובינוניים, עם PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. לפני השקה פומבית.",
     canonical: `${SITE.url}/inventory-management`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/inventory-management"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       {
         "@type": "WebPage",
@@ -496,12 +524,57 @@ export const routeSeo = {
       },
     ]),
   },
+  "/optistock": {
+    title: "OptiStock: ניהול מלאי לחנויות אופטיקה | AllInCenter",
+    description:
+      "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, קליטת סחורה מספקים ודשבורד מלאי נמוך. לפני השקה פומבית, עם רשימת השקה.",
+    canonical: `${SITE.url}/optistock`,
+    ogImage: ogImageFor("/optistock"),
+    twitterCard: "summary_large_image",
+    jsonLd: graph([
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/optistock#webpage`,
+        url: `${SITE.url}/optistock`,
+        name: "OptiStock: ניהול מלאי לחנויות אופטיקה | AllInCenter",
+        description:
+          "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, קליטת סחורה מספקים ודשבורד מלאי נמוך. לפני השקה פומבית, עם רשימת השקה.",
+        inLanguage: SITE.language,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": `${SITE.url}/optistock#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${SITE.url}/optistock#service`,
+        name: "OptiStock: ניהול מלאי לחנויות אופטיקה (לפני השקה פומבית)",
+        description:
+          "מערכת לניהול מלאי בחנות אופטיקה: מלאי לפי דגם, צבע ומידה, חיפוש, קליטת סחורה ידנית מספקים עם בדיקה לפני אישור, תנועות מתועדות, דשבורד מלאי נמוך והרשאות לעובדים. סריקת חשבוניות ספק עדיין בפיתוח. המערכת עדיין לא זמינה לציבור.",
+        provider: { "@id": orgId },
+        areaServed: SITE.areaServed,
+        url: `${SITE.url}/optistock`,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE.url}/optistock#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "דף הבית", item: `${SITE.url}/` },
+          { "@type": "ListItem", position: 2, name: "מערכות", item: `${SITE.url}/systems` },
+          { "@type": "ListItem", position: 3, name: "ניהול מלאי לחנויות אופטיקה", item: `${SITE.url}/optistock` },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE.url}/optistock#faq`,
+        mainEntity: optistockFaqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+      },
+    ]),
+  },
   "/guides": {
     title: "מרכז הידע לעסקים | AllInCenter",
     description: "מידע מעשי על מערכות ניהול, אוטומציה ו-AI לעסקים. מדריכים לבחירת מערכות, ייעול תהליכים וצמצום עבודה ידנית.",
     canonical: `${SITE.url}/guides`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/guides"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       { "@type": "CollectionPage", "@id": `${SITE.url}/guides#webpage`, url: `${SITE.url}/guides`, name: "מרכז הידע של AllInCenter", inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
       { "@type": "ItemList", "@id": `${SITE.url}/guides#itemlist`, name: "מדריכי מרכז הידע של AllInCenter", itemListElement: [
@@ -509,6 +582,7 @@ export const routeSeo = {
         { "@type": "ListItem", position: 2, name: "מערכת הזמנות למסעדה: מה חשוב לבדוק לפני שבוחרים?", url: `${SITE.url}/guides/restaurant-reservation-system` },
         { "@type": "ListItem", position: 3, name: "אוטומציה ו-AI לעסקים קטנים: מאיפה מתחילים?", url: `${SITE.url}/guides/ai-automation-small-business` },
         { "@type": "ListItem", position: 4, name: "SEO ונראות במנועי AI: מה עסק צריך לעשות כדי שיוכלו למצוא ולהבין אותו?", url: `${SITE.url}/guides/seo-ai-visibility-business` },
+        { "@type": "ListItem", position: 5, name: "ספירת מלאי לסוף שנה: מה חובה, מתי סופרים ואיך עושים את זה מסודר", url: `${SITE.url}/guides/year-end-inventory-count` },
       ] },
     ]),
   },
@@ -516,11 +590,11 @@ export const routeSeo = {
     title: "איך לבחור מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק | AllInCenter",
     description: "איך בוחרים מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק לפני שבוחרים מערכת לזימון תורים, ניהול לקוחות, תשלומים ואוטומציות.",
     canonical: `${SITE.url}/guides/how-to-choose-appointment-system`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/guides/how-to-choose-appointment-system"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       { "@type": "WebPage", "@id": `${SITE.url}/guides/how-to-choose-appointment-system#webpage`, url: `${SITE.url}/guides/how-to-choose-appointment-system`, name: "איך לבחור מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק", description: "איך בוחרים מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק לפני שבוחרים מערכת לזימון תורים, ניהול לקוחות, תשלומים ואוטומציות.", inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
-      { "@type": "Article", "@id": `${SITE.url}/guides/how-to-choose-appointment-system#article`, headline: "איך לבחור מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק", description: "איך בוחרים מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק לפני שבוחרים מערכת לזימון תורים, ניהול לקוחות, תשלומים ואוטומציות.", mainEntityOfPage: { "@id": `${SITE.url}/guides/how-to-choose-appointment-system#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language },
+      { "@type": "Article", "@id": `${SITE.url}/guides/how-to-choose-appointment-system#article`, headline: "איך לבחור מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק", description: "איך בוחרים מערכת ניהול תורים לעסק? 8 דברים שכדאי לבדוק לפני שבוחרים מערכת לזימון תורים, ניהול לקוחות, תשלומים ואוטומציות.", mainEntityOfPage: { "@id": `${SITE.url}/guides/how-to-choose-appointment-system#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language, dateModified: getGuideBySlug("how-to-choose-appointment-system").updated },
       { "@type": "BreadcrumbList", "@id": `${SITE.url}/guides/how-to-choose-appointment-system#breadcrumb`, itemListElement: [
         { "@type": "ListItem", position: 1, name: "AllInCenter", item: `${SITE.url}/` },
         { "@type": "ListItem", position: 2, name: "מרכז הידע", item: `${SITE.url}/guides` },
@@ -535,6 +609,7 @@ export const routeSeo = {
   },
   "/guides/restaurant-reservation-system": articleSeo({
     path: "/guides/restaurant-reservation-system",
+    dateModified: getGuideBySlug("restaurant-reservation-system").updated,
     title: "מערכת הזמנות למסעדה: מה חשוב לבדוק לפני שבוחרים?",
     description: "מה לבדוק במערכת הזמנות למסעדות: הזמנת שולחן אונליין, ניהול הזמנות, מפת שולחנות והתאמה לצוות — לפני שעוברים מערכת.",
     breadcrumbName: "מערכת הזמנות למסעדה",
@@ -549,6 +624,7 @@ export const routeSeo = {
   }),
   "/guides/ai-automation-small-business": articleSeo({
     path: "/guides/ai-automation-small-business",
+    dateModified: getGuideBySlug("ai-automation-small-business").updated,
     title: "אוטומציה לעסקים קטנים ו-AI: מאיפה מתחילים?",
     description: "אוטומציה לעסקים קטנים: מאיפה מתחילים עם אוטומציה ו-AI, אילו תהליכים מתאימים, איפה AI עוזר, איפה הוא מיותר, ואיך למפות תהליך לפני שמחברים כלי.",
     breadcrumbName: "אוטומציה ו-AI לעסקים קטנים",
@@ -561,6 +637,7 @@ export const routeSeo = {
   }),
   "/guides/seo-ai-visibility-business": articleSeo({
     path: "/guides/seo-ai-visibility-business",
+    dateModified: getGuideBySlug("seo-ai-visibility-business").updated,
     title: "SEO ונראות במנועי AI: מה עסק צריך לעשות כדי שיוכלו למצוא ולהבין אותו?",
     description: "מה עסק צריך באתר כדי שאפשר יהיה למצוא ולהבין אותו בגוגל ובמנועי AI: סריקה, תוכן, עמודי שירות, קישורים פנימיים ו-Schema — בלי הבטחה לדירוג או לאזכור.",
     breadcrumbName: "SEO ונראות במנועי AI",
@@ -571,12 +648,20 @@ export const routeSeo = {
       ["מה AllInCenter עושה כאן בפועל?", "בנייה או שיפור של אתר, SEO טכני ומבנה תוכן, וחיבור למסלול פנייה: טופס, WhatsApp, מערכת תורים או מערכת הזמנות — לפי תהליך העסק. בלי הבטחה לדירוג או להופעה בתשובות AI."],
     ],
   }),
+  "/guides/year-end-inventory-count": articleSeo({
+    path: "/guides/year-end-inventory-count",
+    dateModified: getGuideBySlug("year-end-inventory-count").updated,
+    title: "ספירת מלאי לסוף שנה: מה חובה ומתי סופרים",
+    description: "ספירת מלאי לסוף שנת המס: מה ההוראות דורשות, באילו תאריכים מותר לספור, ואיך מתכננים, סופרים ומתאימים את המלאי צעד אחר צעד — עם צ'קליסט לעסק קטן.",
+    breadcrumbName: "ספירת מלאי לסוף שנה",
+    faq: getGuideBySlug("year-end-inventory-count").faq,
+  }),
   "/google-ai-visibility": {
     title: "בניית אתרים, SEO ונראות במנועי AI | AllInCenter",
     description: "בניית ושיפור אתרים לעסקים, SEO וחיבור למערכת תורים, מערכת הזמנות או WhatsApp — כדי להפוך חיפושים בגוגל ובמנועי AI לפניות וללקוחות.",
     canonical: `${SITE.url}/google-ai-visibility`,
-    ogImage: SITE.logo,
-    twitterCard: "summary",
+    ogImage: ogImageFor("/google-ai-visibility"),
+    twitterCard: "summary_large_image",
     jsonLd: graph([
       { "@type": "WebPage", "@id": `${SITE.url}/google-ai-visibility#webpage`, url: `${SITE.url}/google-ai-visibility`, name: "בניית אתר, SEO וחיבור למערכת תורים או הזמנות", description: "בניית ושיפור אתרים לעסקים, SEO וחיבור למערכת תורים, מערכת הזמנות או WhatsApp — כדי להפוך חיפושים בגוגל ובמנועי AI לפניות וללקוחות.", inLanguage: SITE.language, isPartOf: { "@id": websiteId }, about: { "@id": `${SITE.url}/google-ai-visibility#service` } },
       { "@type": "Service", "@id": `${SITE.url}/google-ai-visibility#service`, name: "בניית אתרים, SEO וחיבור למסלול פניות", description: "בנייה או שיפור של אתר העסק, SEO טכני ומבנה תוכן, וחיבור לטופס, WhatsApp, מערכת תורים או מערכת הזמנות. אין הבטחה לדירוג, ללידים או להופעה בתשובות AI.", provider: { "@id": orgId }, areaServed: SITE.areaServed, url: `${SITE.url}/google-ai-visibility` },

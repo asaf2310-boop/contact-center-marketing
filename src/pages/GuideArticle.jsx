@@ -11,6 +11,13 @@ import GuideVisual, { GuideInsert } from "@/components/GuideVisual";
 import "@/guide-editorial.css";
 import NotFoundPage from "@/pages/NotFound";
 
+const HEBREW_MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+
+function formatHebrewDate(iso) {
+  const [year, month, day] = String(iso).split("-").map(Number);
+  return `${day} ב${HEBREW_MONTHS[month - 1]} ${year}`;
+}
+
 function RichText({ text }) {
   const parts = String(text).split(/\[\[(.+?)\]\]/g);
   return parts.map((part, index) => {
@@ -57,7 +64,7 @@ export default function GuideArticle() {
             <span className="kicker">{guide.category}</span>
             <h1>{guide.title}</h1>
             <p className="guide-lead">{guide.excerpt}</p>
-            <p className="kc-meta">{guideReadingMinutes(guide)} דקות קריאה</p>
+            <p className="kc-meta">{guideReadingMinutes(guide)} דקות קריאה{guide.updated ? <> · עודכן <time dateTime={guide.updated}>{formatHebrewDate(guide.updated)}</time></> : null}</p>
           </div><GuideVisual slug={slug} /></header>
           <div className="ge-reading-layout">
           <details className="ge-toc" ref={tocRef}>

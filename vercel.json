@@ -162,6 +162,14 @@
       "destination": "/restaurant-reservations/index.html"
     },
     {
+      "source": "/optistock",
+      "destination": "/optistock/index.html"
+    },
+    {
+      "source": "/optistock/",
+      "destination": "/optistock/index.html"
+    },
+    {
       "source": "/guides",
       "destination": "/guides/index.html"
     },
@@ -200,6 +208,14 @@
     {
       "source": "/guides/seo-ai-visibility-business/",
       "destination": "/guides/seo-ai-visibility-business/index.html"
+    },
+    {
+      "source": "/guides/year-end-inventory-count",
+      "destination": "/guides/year-end-inventory-count/index.html"
+    },
+    {
+      "source": "/guides/year-end-inventory-count/",
+      "destination": "/guides/year-end-inventory-count/index.html"
     },
     {
       "source": "/google-ai-visibility",
