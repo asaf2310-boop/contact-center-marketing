@@ -6437,6 +6437,9 @@ p {
 .site-footer__columns strong { margin-bottom:4px; color:#29213f; font-size:.9rem; }
 .site-footer__columns a { color:var(--muted); font-size:.84rem; }
 .site-footer__columns a:hover { color:var(--violet-deep); }
+.footer__partner { width:100%; display:flex; align-items:center; justify-content:center; gap:10px; color:var(--muted); font-size:.8rem; }
+.footer__partner img { width:78px; height:auto; }
+.footer__partner:hover span { color:var(--violet-deep); }
 .neutral-capabilities { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:4px; }
 .neutral-capabilities span { padding:7px 11px; border:1px solid rgba(111,73,181,.14); border-radius:999px; background:rgba(255,255,255,.72); color:#554d66; font-size:.78rem; font-weight:750; }
 .service-story-list { display:grid; gap:92px; padding:35px 0 110px; }

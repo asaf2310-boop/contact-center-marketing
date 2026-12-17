@@ -162,6 +162,33 @@ export default function About() {
           </div>
         </section>
 
+        <section className="about-partners" id="partners" aria-labelledby="partners-title">
+          <div className="about-partners__head">
+            <span className="kicker">שותפים</span>
+            <h2 id="partners-title">השותפים שלנו</h2>
+            <p>אנחנו עובדים עם שותפים שמשלימים את המערכות שלנו, כדי שהלקוח יקבל פתרון שלם, מהתוכנה ועד התשתית.</p>
+          </div>
+          <article className="about-partner" aria-labelledby="partner-sm-comp">
+            <div className="about-partner__info">
+              <img className="about-partner__logo" src="/assets/partners/sm-comp-logo.png" alt="ש.מ מחשבים" width="117" height="72" loading="lazy" />
+              <div className="about-partner__text">
+                <span className="about-partner__badge">שותף IT</span>
+                <h3 id="partner-sm-comp">ש.מ מחשבים</h3>
+                <p>שירותי מחשוב לעסקים: מחשבים ועמדות עבודה, רשת, גיבוי ותמיכה שוטפת. אנחנו דואגים למערכות, והם דואגים לתשתית שעליה הן רצות.</p>
+              </div>
+            </div>
+            <a className="about-partner__banner" href="https://sm-comp.co.il/" target="_blank" rel="noopener">
+              <picture>
+                <source media="(max-width: 640px)" srcSet="/assets/partners/sm-comp-banner-320x100.png" width="320" height="100" />
+                <img src="/assets/partners/sm-comp-banner-728x90.png" width="728" height="90" alt="ש.מ מחשבים, שירותי מחשוב לעסקים: המערכת אצלכם, התשתית עלינו" loading="lazy" />
+              </picture>
+            </a>
+            <p className="about-partner__line">
+              <a href="https://sm-comp.co.il/" target="_blank" rel="noopener">ש.מ מחשבים, שירותי מחשוב לעסקים</a>
+            </p>
+          </article>
+        </section>
+
         <aside className="about-cta" aria-labelledby="about-cta-title">
           <h2 id="about-cta-title">יש תהליך בעסק שעובד היום בצורה מסורבלת?</h2>
           <p>בואו נבדוק איך אפשר להפוך אותו למערכת פשוטה, ברורה ומתאימה יותר לדרך שבה העסק עובד.</p>
