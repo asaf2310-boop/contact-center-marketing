@@ -22,6 +22,26 @@
       "source": "/allincenter-pelecard/",
       "destination": "/pricing",
       "permanent": true
+    },
+    {
+      "source": "/guide",
+      "destination": "/guides/year-end-inventory-count?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/guide/",
+      "destination": "/guides/year-end-inventory-count?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/launch",
+      "destination": "/inventory-management?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+      "permanent": false
+    },
+    {
+      "source": "/launch/",
+      "destination": "/inventory-management?utm_source=instagram&utm_medium=social&utm_campaign=bio",
+      "permanent": false
     }
   ],
   "rewrites": [
