@@ -34,7 +34,7 @@ const problems = [
   },
   {
     problem: "משלוח מספק מגיע, ונקלט בפתקים או באקסל",
-    solution: "קולטים את המשלוח דגם אחר דגם, בודקים את הסיכום ומאשרים. המלאי משתנה רק אחרי האישור.",
+    solution: "סורקים את חשבונית הספק או קולטים ידנית, בודקים את הסיכום ומאשרים. המלאי משתנה רק אחרי האישור.",
   },
   {
     problem: "מגלים שדגם אזל רק כשהלקוח מבקש אותו",
@@ -45,7 +45,7 @@ const problems = [
 const points = [
   "מלאי לפי דגם, צבע ומידה, עם מותג וספק לכל פריט",
   "חיפוש מהיר לפי דגם, צבע, ספק או מק״ט",
-  "קליטת סחורה ידנית מספק, עם בדיקה לפני אישור",
+  "קליטת סחורה מסריקת חשבונית ספק או ידנית, עם בדיקה לפני אישור",
   "מכירות ותיקוני מלאי שנרשמים כתנועות, עם מי שביצע אותם",
   "דשבורד: מלאי נמוך, פריטים שאזלו ונתוני מכירות לתקופה",
   "עובדים עם תפקידים והרשאות, וכניסה עם חשבון Google",
@@ -58,11 +58,11 @@ export default function OptiStock() {
       <main>
         <section className="stock-hero" aria-labelledby="optistock-title">
           <div className="stock-hero__copy">
-            <p className="stock-hero__eyebrow">OptiStock · לפני השקה פומבית · לחנויות אופטיקה</p>
+            <p className="stock-hero__eyebrow">OptiStock · מערכת פעילה · לחנויות אופטיקה</p>
             <h1 id="optistock-title">ניהול מלאי לחנות אופטיקה<br /><span>בלי לחפש מסגרות בין קופסאות</span></h1>
             <p className="stock-hero__lead">OptiStock מרכזת את מלאי המסגרות ומשקפי השמש במקום אחד: מה יש, באיזה צבע ומידה, מה נקלט מהספק ומה צריך להזמין.</p>
             <div className="appointment-actions">
-              <a className="btn btn--primary" href="#waitlist" data-analytics-event="optistock_waitlist_cta_click" data-analytics-location="hero">הצטרפו לרשימת ההשקה <ArrowLeft size={18} /></a>
+              <a className="btn btn--primary" href="#contact" data-analytics-event="optistock_demo_cta_click" data-analytics-location="hero">לתיאום הדגמה <ArrowLeft size={18} /></a>
               <a className="btn btn--ghost" href="#screens" data-analytics-event="optistock_screens_click" data-analytics-location="hero">איך זה נראה</a>
             </div>
             <ul className="stock-facts" aria-label="עובדות על המערכת">
@@ -70,8 +70,8 @@ export default function OptiStock() {
               <li><Check size={15} aria-hidden="true" />דגם, צבע ומידה</li>
               <li><Check size={15} aria-hidden="true" />כל שינוי מתועד</li>
               <li><Check size={15} aria-hidden="true" />התראות מלאי נמוך</li>
+              <li><Check size={15} aria-hidden="true" />סריקת חשבוניות ספק</li>
             </ul>
-            <p className="stock-prelaunch-note">OptiStock עדיין לא זמינה לציבור. אפשר להצטרף לרשימת ההשקה ונעדכן כשתהיה זמינה.</p>
           </div>
           <div className="stock-hero__visual optistock-hero__visual">
             <Screen name="dashboard" eager width={1440} height={1240} alt="דשבורד OptiStock: יחידות ודגמים במלאי, פריטים במלאי נמוך ופריטים שאזלו, ומוצרים שדורשים טיפול" />
@@ -107,28 +107,28 @@ export default function OptiStock() {
             <Screen name="receiving" width={1440} height={1298} alt="קליטת מלאי ב-OptiStock: בדיקה לפני קליטה, עם ספק, מוצרים, כמויות וסיכום לפני מע״מ" caption="קליטת סחורה: בודקים ומאשרים לפני שהמלאי משתנה" />
           </div>
           <aside className="guide-callout optistock-soon">
-            <strong>בקרוב: סריקת חשבוניות ספק</strong>
-            <p>אנחנו מפתחים קליטה ישירה מחשבונית ספק סרוקה. היא עדיין לא נבדקה על חשבוניות אמיתיות, ולכן כרגע הקליטה ידנית.</p>
+            <strong>סריקת חשבוניות ספק</strong>
+            <p>מצלמים או מעלים את חשבונית הספק, והמערכת ממלאת את פריטי הקליטה. בודקים את הסיכום, מתקנים אם צריך ומאשרים, ורק אז המלאי משתנה.</p>
           </aside>
         </section>
 
-        <section className="stock-section stock-section--rule stock-waitlist" id="waitlist" aria-labelledby="optistock-cta-title">
+        <section className="stock-section stock-section--rule stock-waitlist" id="contact" aria-labelledby="optistock-cta-title">
           <div className="contact-section">
             <div className="contact-section__copy">
-              <span className="editorial-index">04 / PRE-LAUNCH</span>
-              <h2 id="optistock-cta-title">הצטרפו לרשימת ההשקה של OptiStock</h2>
-              <p>אין עדיין מחירון או הרשמה עצמית. השאירו פרטים וספרו איך אתם מנהלים היום את מלאי המסגרות. נעדכן כשהמערכת תהיה זמינה ונבדוק יחד אם היא מתאימה לחנות.</p>
+              <span className="editorial-index">04 / DEMO</span>
+              <h2 id="optistock-cta-title">רוצים לראות את OptiStock בחנות שלכם?</h2>
+              <p>השאירו פרטים וספרו איך אתם מנהלים היום את מלאי המסגרות. נחזור אליכם לתיאום הדגמה ולהצעת מחיר שמתאימה לחנות.</p>
               <WhatsAppLink className="contact-section__whatsapp" location="optistock" message="היי, אשמח לשמוע על OptiStock לניהול מלאי בחנות אופטיקה">דברו איתנו ב-WhatsApp</WhatsAppLink>
               <InstagramLink className="instagram-follow" location="optistock">עקבו אחרינו באינסטגרם</InstagramLink>
             </div>
             <ContactForm
-              source="optistock-prelaunch"
-              defaultInterest="ניהול מלאי לחנות אופטיקה (OptiStock, רשימת השקה)"
+              source="optistock-demo"
+              defaultInterest="ניהול מלאי לחנות אופטיקה (OptiStock, תיאום הדגמה)"
               hideInterest
-              submitLabel="הצטרפות לרשימת ההשקה"
+              submitLabel="לתיאום הדגמה"
               messageLabel="איך אתם מנהלים היום את מלאי המסגרות?"
-              successTitle="נרשמתם לרשימת ההשקה"
-              successBody="תודה. נחזור אליכם כשהמערכת תהיה זמינה, או קודם אם נרצה לבדוק התאמה לחנות."
+              successTitle="קיבלנו את הפרטים"
+              successBody="תודה. נחזור אליכם בהקדם לתיאום הדגמה של OptiStock."
             />
           </div>
         </section>

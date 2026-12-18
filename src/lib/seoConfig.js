@@ -527,7 +527,7 @@ export const routeSeo = {
   "/optistock": {
     title: "OptiStock: ניהול מלאי לחנויות אופטיקה | AllInCenter",
     description:
-      "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, קליטת סחורה מספקים ודשבורד מלאי נמוך. לפני השקה פומבית, עם רשימת השקה.",
+      "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, סריקת חשבוניות ספק ודשבורד מלאי נמוך. מערכת פעילה, עם הדגמה לחנות.",
     canonical: `${SITE.url}/optistock`,
     ogImage: ogImageFor("/optistock"),
     twitterCard: "summary_large_image",
@@ -538,7 +538,7 @@ export const routeSeo = {
         url: `${SITE.url}/optistock`,
         name: "OptiStock: ניהול מלאי לחנויות אופטיקה | AllInCenter",
         description:
-          "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, קליטת סחורה מספקים ודשבורד מלאי נמוך. לפני השקה פומבית, עם רשימת השקה.",
+          "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, סריקת חשבוניות ספק ודשבורד מלאי נמוך. מערכת פעילה, עם הדגמה לחנות.",
         inLanguage: SITE.language,
         isPartOf: { "@id": websiteId },
         about: { "@id": `${SITE.url}/optistock#service` },
@@ -546,9 +546,9 @@ export const routeSeo = {
       {
         "@type": "Service",
         "@id": `${SITE.url}/optistock#service`,
-        name: "OptiStock: ניהול מלאי לחנויות אופטיקה (לפני השקה פומבית)",
+        name: "OptiStock: ניהול מלאי לחנויות אופטיקה",
         description:
-          "מערכת לניהול מלאי בחנות אופטיקה: מלאי לפי דגם, צבע ומידה, חיפוש, קליטת סחורה ידנית מספקים עם בדיקה לפני אישור, תנועות מתועדות, דשבורד מלאי נמוך והרשאות לעובדים. סריקת חשבוניות ספק עדיין בפיתוח. המערכת עדיין לא זמינה לציבור.",
+          "מערכת לניהול מלאי בחנות אופטיקה: מלאי לפי דגם, צבע ומידה, חיפוש, קליטת סחורה מספקים בסריקת חשבונית או ידנית, עם בדיקה לפני אישור, תנועות מתועדות, דשבורד מלאי נמוך והרשאות לעובדים. המערכת פעילה.",
         provider: { "@id": orgId },
         areaServed: SITE.areaServed,
         url: `${SITE.url}/optistock`,
