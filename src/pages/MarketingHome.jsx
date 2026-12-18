@@ -71,7 +71,7 @@ const products = [
 const stockProduct = {
   id: "stock",
   eyebrow: "לעסקים עם מלאי וספקים",
-  badge: "לפני השקה פומבית",
+  badge: "מערכת פעילה",
   title: "Stock: ניהול מלאי ובקרת מחירי ספקים",
   description: "מלאי לפי מחסן עם כל שינוי מתועד, ו-PriceGuard שמשווה כל שורה בחשבונית ספק למחיר שסוכם.",
   capabilities: ["מלאי לפי מחסן והתראות מינימום", "סריקת ברקוד באייפון", "השוואת חשבוניות ספקים למחירון"],
@@ -203,7 +203,7 @@ export default function MarketingHome() {
           <Reveal>
             <div className="home-section-head home-section-head--split">
               <span className="editorial-index" aria-hidden="true">01 / SYSTEMS</span>
-              <div><h2 id="products-heading">מערכות שעובדות<br />בתוך העסק.</h2><p>מערכות פעילות ל<a href="/appointment-management">ניהול תורים לעסק</a> ול<a href="/restaurant-reservations">הזמנות במסעדות</a> — עם ממשק מלא בעברית. <a href="/inventory-management">Stock לניהול מלאי</a> נמצאת לפני השקה פומבית.</p></div>
+              <div><h2 id="products-heading">מערכות שעובדות<br />בתוך העסק.</h2><p>מערכות פעילות ל<a href="/appointment-management">ניהול תורים לעסק</a>, ל<a href="/restaurant-reservations">הזמנות במסעדות</a>, ל<a href="/inventory-management">ניהול מלאי ובקרת מחירי ספקים</a> ול<a href="/optistock">מלאי בחנויות אופטיקה</a> — עם ממשק מלא בעברית.</p></div>
             </div>
           </Reveal>
           <div className="home-product-list">{products.map((product, index) => <ProductRow product={product} index={index} key={product.id} />)}</div>
