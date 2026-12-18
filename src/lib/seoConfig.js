@@ -281,7 +281,7 @@ export const routeSeo = {
       { "@type":"ItemList", name:"מערכות AllInCenter", itemListElement:[
         {"@type":"ListItem",position:1,name:"מערכת ניהול תורים",url:`${SITE.url}/appointment-management`},
         {"@type":"ListItem",position:2,name:"מערכת הזמנות למסעדות",url:`${SITE.url}/restaurant-reservations`},
-        {"@type":"ListItem",position:3,name:"Stock: ניהול מלאי (לפני השקה פומבית)",url:`${SITE.url}/inventory-management`},
+        {"@type":"ListItem",position:3,name:"Stock: ניהול מלאי",url:`${SITE.url}/inventory-management`},
         {"@type":"ListItem",position:4,name:"מוקד חכם"},
       ]},
     ]),
@@ -482,7 +482,7 @@ export const routeSeo = {
   "/inventory-management": {
     title: "ניהול מלאי לעסקים ובקרת מחירי ספקים | Stock של AllInCenter",
     description:
-      "Stock היא מערכת של AllInCenter לניהול מלאי לעסקים קטנים ובינוניים, עם PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. לפני השקה פומבית.",
+      "Stock היא מערכת של AllInCenter לניהול מלאי לעסקים קטנים ובינוניים, עם PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. מערכת פעילה, עם הדגמה לעסק.",
     canonical: `${SITE.url}/inventory-management`,
     ogImage: ogImageFor("/inventory-management"),
     twitterCard: "summary_large_image",
@@ -493,7 +493,7 @@ export const routeSeo = {
         url: `${SITE.url}/inventory-management`,
         name: "ניהול מלאי לעסקים ובקרת מחירי ספקים | Stock של AllInCenter",
         description:
-          "Stock היא מערכת של AllInCenter לניהול מלאי לעסקים קטנים ובינוניים, עם PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. לפני השקה פומבית.",
+          "Stock היא מערכת של AllInCenter לניהול מלאי לעסקים קטנים ובינוניים, עם PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. מערכת פעילה, עם הדגמה לעסק.",
         inLanguage: SITE.language,
         isPartOf: { "@id": websiteId },
         about: { "@id": `${SITE.url}/inventory-management#service` },
@@ -501,7 +501,7 @@ export const routeSeo = {
       {
         "@type": "Service",
         "@id": `${SITE.url}/inventory-management#service`,
-        name: "Stock: ניהול מלאי ובקרת מחירי ספקים (לפני השקה פומבית)",
+        name: "Stock: ניהול מלאי ובקרת מחירי ספקים",
         description:
           "מערכת לניהול מלאי לפי מחסן, עם תנועות מתועדות, סריקת ברקוד באייפון, דוחות והרשאות, ו-PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. המערכת עדיין לא זמינה לציבור.",
         provider: { "@id": orgId },
@@ -527,7 +527,7 @@ export const routeSeo = {
   "/optistock": {
     title: "OptiStock: ניהול מלאי לחנויות אופטיקה | AllInCenter",
     description:
-      "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, קליטת סחורה מספקים ודשבורד מלאי נמוך. לפני השקה פומבית, עם רשימת השקה.",
+      "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, סריקת חשבוניות ספק ודשבורד מלאי נמוך. מערכת פעילה, עם הדגמה לחנות.",
     canonical: `${SITE.url}/optistock`,
     ogImage: ogImageFor("/optistock"),
     twitterCard: "summary_large_image",
@@ -538,7 +538,7 @@ export const routeSeo = {
         url: `${SITE.url}/optistock`,
         name: "OptiStock: ניהול מלאי לחנויות אופטיקה | AllInCenter",
         description:
-          "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, קליטת סחורה מספקים ודשבורד מלאי נמוך. לפני השקה פומבית, עם רשימת השקה.",
+          "OptiStock של AllInCenter: ניהול מלאי מסגרות ומשקפי שמש לפי דגם, צבע ומידה, סריקת חשבוניות ספק ודשבורד מלאי נמוך. מערכת פעילה, עם הדגמה לחנות.",
         inLanguage: SITE.language,
         isPartOf: { "@id": websiteId },
         about: { "@id": `${SITE.url}/optistock#service` },
@@ -546,9 +546,9 @@ export const routeSeo = {
       {
         "@type": "Service",
         "@id": `${SITE.url}/optistock#service`,
-        name: "OptiStock: ניהול מלאי לחנויות אופטיקה (לפני השקה פומבית)",
+        name: "OptiStock: ניהול מלאי לחנויות אופטיקה",
         description:
-          "מערכת לניהול מלאי בחנות אופטיקה: מלאי לפי דגם, צבע ומידה, חיפוש, קליטת סחורה ידנית מספקים עם בדיקה לפני אישור, תנועות מתועדות, דשבורד מלאי נמוך והרשאות לעובדים. סריקת חשבוניות ספק עדיין בפיתוח. המערכת עדיין לא זמינה לציבור.",
+          "מערכת לניהול מלאי בחנות אופטיקה: מלאי לפי דגם, צבע ומידה, חיפוש, קליטת סחורה מספקים בסריקת חשבונית או ידנית, עם בדיקה לפני אישור, תנועות מתועדות, דשבורד מלאי נמוך והרשאות לעובדים. המערכת פעילה.",
         provider: { "@id": orgId },
         areaServed: SITE.areaServed,
         url: `${SITE.url}/optistock`,

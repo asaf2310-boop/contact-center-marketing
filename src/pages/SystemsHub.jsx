@@ -27,7 +27,7 @@ const products = [
   {
     icon: Package,
     title: "Stock: ניהול מלאי",
-    badge: "לפני השקה פומבית",
+    badge: "מערכת פעילה",
     text: "ניהול מלאי לעסקים, עם PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו.",
     points: ["תנועות מלאי מתועדות", "מלאי לפי מחסן והתראות", "השוואת חשבוניות ספקים"],
     href: "/inventory-management",
@@ -77,7 +77,7 @@ function StockPreview() {
       </div>
       <div className="systems-ops__head">
         <strong>Stock</strong>
-        <em>לפני השקה פומבית</em>
+        <em>מערכת פעילה</em>
       </div>
       <ul>
         {["מלאי לפי מחסן", "תנועות מתועדות", "השוואת חשבוניות ספקים"].map((item) => (

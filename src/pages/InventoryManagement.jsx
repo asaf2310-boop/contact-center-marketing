@@ -60,11 +60,11 @@ export default function InventoryManagement() {
       <main>
         <section className="stock-hero" aria-labelledby="inventory-title">
           <div className="stock-hero__copy">
-            <p className="stock-hero__eyebrow">Stock + PriceGuard · לפני השקה פומבית · לעסקים קטנים ובינוניים</p>
+            <p className="stock-hero__eyebrow">Stock + PriceGuard · מערכת פעילה · לעסקים קטנים ובינוניים</p>
             <h1 id="inventory-title">מערכת ניהול מלאי לעסקים<br /><span>שבודקת גם שהספק חייב לפי מה שסוכם</span></h1>
             <p className="stock-hero__lead">Stock מראה כמה יש מכל מוצר ומתעדת כל שינוי. PriceGuard משווה כל שורה בחשבונית ספק למחיר שסוכם ומסמנת חיוב יתר.</p>
             <div className="appointment-actions">
-              <a className="btn btn--primary" href="#waitlist" data-analytics-event="stock_waitlist_cta_click" data-analytics-location="hero">הצטרפו לרשימת ההשקה <ArrowLeft size={18} /></a>
+              <a className="btn btn--primary" href="#contact" data-analytics-event="stock_demo_cta_click" data-analytics-location="hero">לתיאום הדגמה <ArrowLeft size={18} /></a>
               <a className="btn btn--ghost" href="#screens" data-analytics-event="stock_screens_click" data-analytics-location="hero">איך זה נראה</a>
             </div>
             <ul className="stock-facts" aria-label="עובדות על המערכת">
@@ -73,7 +73,7 @@ export default function InventoryManagement() {
               <li><Check size={15} aria-hidden="true" />כל שינוי מתועד</li>
               <li><Check size={15} aria-hidden="true" />מלאי לפי מחסן</li>
             </ul>
-            <p className="stock-prelaunch-note">Stock עדיין לא זמינה לציבור. אפשר להצטרף לרשימת ההשקה ונעדכן כשתהיה זמינה.</p>
+            <p className="stock-prelaunch-note">המערכת פעילה. האפליקציה עוד לא עלתה ל-App Store ול-Google Play, ולכן מצטרפים דרכנו: משאירים פרטים ומתאמים הדגמה.</p>
           </div>
           <div className="stock-hero__visual">
             <Phone name="01-dashboard" eager alt="מסך הבית של Stock: מוצרים פעילים, מוצרים מתחת למינימום, שווי מלאי וחיובי יתר לבדיקה" />
@@ -147,23 +147,23 @@ export default function InventoryManagement() {
           </ul>
         </section>
 
-        <section className="stock-section stock-section--rule stock-waitlist" id="waitlist" aria-labelledby="inventory-cta-title">
+        <section className="stock-section stock-section--rule stock-waitlist" id="contact" aria-labelledby="inventory-cta-title">
           <div className="contact-section">
             <div className="contact-section__copy">
-              <span className="editorial-index">06 / PRE-LAUNCH</span>
-              <h2 id="inventory-cta-title">הצטרפו לרשימת ההשקה של Stock</h2>
-              <p>Stock לפני השקה פומבית, ולכן אין עדיין מחירון או הורדה. השאירו פרטים וספרו איך אתם מנהלים מלאי וספקים היום. נעדכן כשהמערכת תהיה זמינה ונבדוק יחד אם היא מתאימה לעסק.</p>
-              <WhatsAppLink className="contact-section__whatsapp" location="inventory-management" message="היי, אשמח לשמוע על מערכת Stock לניהול מלאי כשתושק">דברו איתנו ב-WhatsApp</WhatsAppLink>
+              <span className="editorial-index">06 / DEMO</span>
+              <h2 id="inventory-cta-title">רוצים לראות את Stock בעסק שלכם?</h2>
+              <p>Stock ו-PriceGuard פעילות. האפליקציה עוד לא בחנויות האפליקציות, ולכן מצטרפים דרכנו. השאירו פרטים וספרו איך אתם מנהלים מלאי וספקים היום, ונחזור אליכם לתיאום הדגמה והצעת מחיר.</p>
+              <WhatsAppLink className="contact-section__whatsapp" location="inventory-management" message="היי, אשמח לשמוע על מערכת Stock לניהול מלאי">דברו איתנו ב-WhatsApp</WhatsAppLink>
               <InstagramLink className="instagram-follow" location="inventory-management">עקבו אחרינו באינסטגרם</InstagramLink>
             </div>
             <ContactForm
-              source="stock-prelaunch"
-              defaultInterest="ניהול מלאי ובקרת מחירי ספקים (Stock, רשימת השקה)"
+              source="stock-demo"
+              defaultInterest="ניהול מלאי ובקרת מחירי ספקים (Stock, תיאום הדגמה)"
               hideInterest
-              submitLabel="הצטרפות לרשימת ההשקה"
+              submitLabel="לתיאום הדגמה"
               messageLabel="איך אתם מנהלים מלאי וספקים היום?"
-              successTitle="נרשמתם לרשימת ההשקה"
-              successBody="תודה. נחזור אליכם כשהמערכת תהיה זמינה, או קודם אם נרצה לבדוק התאמה לעסק."
+              successTitle="קיבלנו את הפרטים"
+              successBody="תודה. נחזור אליכם בהקדם לתיאום הדגמה של Stock."
             />
           </div>
         </section>
@@ -172,7 +172,7 @@ export default function InventoryManagement() {
           <div className="appointment-section-heading">
             <span className="editorial-index">07 / MORE</span>
             <h2 id="inventory-status-title">עוד ממערכות AllInCenter</h2>
-            <p>AllInCenter מפתחת מערכות ניהול לעסקים בישראל. המערכות הפעילות כיום הן <a href="/appointment-management">מערכת ניהול תורים</a> ו<a href="/restaurant-reservations">מערכת הזמנות למסעדות</a>, ואפשר לראות את כולן ב<a href="/systems">עמוד המערכות</a>. לחנויות אופטיקה אנחנו מפתחים את <a href="/optistock">OptiStock</a>, ולקראת סוף השנה יש גם <a href="/guides/year-end-inventory-count">מדריך לספירת מלאי</a>. לתהליכים שחוזרים על עצמם בעסק יש גם <a href="/ai">אוטומציה ו-AI לעסקים</a>.</p>
+            <p>AllInCenter מפתחת מערכות ניהול לעסקים בישראל. המערכות הפעילות כיום הן <a href="/appointment-management">מערכת ניהול תורים</a>, <a href="/restaurant-reservations">מערכת הזמנות למסעדות</a> ו<a href="/optistock">OptiStock לניהול מלאי בחנויות אופטיקה</a>, ואפשר לראות את כולן ב<a href="/systems">עמוד המערכות</a>. ולקראת סוף השנה יש גם <a href="/guides/year-end-inventory-count">מדריך לספירת מלאי</a>. לתהליכים שחוזרים על עצמם בעסק יש גם <a href="/ai">אוטומציה ו-AI לעסקים</a>.</p>
           </div>
         </section>
 
