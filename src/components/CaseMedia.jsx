@@ -42,12 +42,12 @@ export function CaseScreen({ src, srcSmall, width, height, alt, caption, eager =
 
 // Placeholder for media that still has to come from the client.
 // Once the file exists in public/assets/case-studies, set `ready: true` on the item in src/data/caseStudies.js.
-export function CaseMediaSlot({ file, width, height, alt, todo, ready = false, transcript }) {
+export function CaseMediaSlot({ file, width, height, alt, todo, ready = false, poster, transcript }) {
   if (ready) {
     return (
       <figure className="case-slot case-slot--ready">
         {file.endsWith(".mp4") ? (
-          <video controls playsInline preload="none" width={width} height={height} aria-label={alt}>
+          <video controls playsInline preload="none" poster={poster ? `/assets/case-studies/${poster}` : undefined} width={width} height={height} aria-label={alt}>
             <source src={`/assets/case-studies/${file}`} type="video/mp4" />
           </video>
         ) : (

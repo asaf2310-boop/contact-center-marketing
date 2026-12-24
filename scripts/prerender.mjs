@@ -227,7 +227,7 @@ for (const loc of [
   "https://www.allincenter.co.il/case-studies",
   "https://www.allincenter.co.il/case-studies/clinic-appointments",
   "https://www.allincenter.co.il/case-studies/optilens-stock",
-  "https://www.allincenter.co.il/case-studies/padel-crew",
+  "https://www.allincenter.co.il/case-studies/padelo",
   "https://www.allincenter.co.il/partners/sm-comp",
 ]) {
   if (!sitemap.includes(`<loc>${loc}</loc>`)) fail(`sitemap.xml missing ${loc}`);

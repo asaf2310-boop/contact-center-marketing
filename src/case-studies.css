@@ -73,7 +73,7 @@
 .case-metrics dt { color: #7a57b5; font-size: .9rem; font-weight: 800; }
 .case-metrics dd { margin: 12px 0 0; color: #251943; font-size: 1.05rem; font-weight: 750; line-height: 1.85; }
 .case-quote { max-width: 860px; margin: 48px 0 0; }
-.case-quote blockquote { margin: 0; color: #21173d; font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 700; line-height: 1.65; }
+.case-quote blockquote, .case-quote > p { margin: 0; color: #21173d; font-size: clamp(1.25rem, 2.2vw, 1.7rem); font-weight: 700; line-height: 1.65; }
 .case-quote figcaption { margin-top: 12px; color: #6b6178; }
 
 .case-page .appointment-faq { padding-bottom: 96px; }
@@ -106,7 +106,7 @@
 .case-feature__copy p { margin: 14px 0 26px; color: #625c75; font-size: 1.08rem; line-height: 1.75; }
 .inventory-page .case-feature .btn { color: #2d2146; }
 
-/* Padel Crew schematic */
+/* Padelo schematic */
 
 /* Partner page */
 .partner-stack { display: grid; justify-items: center; }

@@ -171,7 +171,7 @@ export default function SystemsHub() {
 
         <p className="systems-cases">
           <strong>רוצים לראות איך זה נראה אצל לקוחות?</strong>{" "}
-          <a href="/case-studies">מקרי לקוח</a>: <a href="/case-studies/clinic-appointments">מערכת תורים לקליניקה</a>, <a href="/case-studies/optilens-stock">ניהול מלאי לחנות אופטיקה</a> ו<a href="/case-studies/padel-crew">אפליקציה בהתאמה אישית לקבוצת פאדל</a>.
+          <a href="/case-studies">מקרי לקוח</a>: <a href="/case-studies/clinic-appointments">מערכת תורים לקליניקה</a>, <a href="/case-studies/optilens-stock">ניהול מלאי לחנות אופטיקה</a> ו<a href="/case-studies/padelo">אפליקציה בהתאמה אישית לקבוצת פאדל</a>.
         </p>
 
         <section className="hub-cta">

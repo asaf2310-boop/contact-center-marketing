@@ -112,7 +112,7 @@ export default function CaseStudy() {
             ))}
           </dl>
           <figure className="case-quote">
-            <blockquote><WithTodos>{item.quote.text}</WithTodos></blockquote>
+            {item.quote.summary ? <p>{item.quote.text}</p> : <blockquote><WithTodos>{item.quote.text}</WithTodos></blockquote>}
             <figcaption>{item.quote.by}</figcaption>
           </figure>
         </section>

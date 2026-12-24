@@ -129,7 +129,7 @@ const OG_IMAGES = {
   "/case-studies": "case-studies",
   "/case-studies/clinic-appointments": "case-clinic-appointments",
   "/case-studies/optilens-stock": "case-optilens-stock",
-  "/case-studies/padel-crew": "case-padel-crew",
+  "/case-studies/padelo": "case-padelo",
   "/partners/sm-comp": "partner-sm-comp",
 };
 

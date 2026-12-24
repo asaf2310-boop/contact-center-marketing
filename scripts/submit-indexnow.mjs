@@ -22,7 +22,7 @@ const urlList = [
   `https://${host}/case-studies`,
   `https://${host}/case-studies/clinic-appointments`,
   `https://${host}/case-studies/optilens-stock`,
-  `https://${host}/case-studies/padel-crew`,
+  `https://${host}/case-studies/padelo`,
   `https://${host}/partners/sm-comp`,
 ];
 

@@ -12,7 +12,7 @@ const services = [
     points: ["ממשקי ניהול", "ניהול לקוחות ותהליכים", "פתרונות מותאמים"],
     href: "/#contact",
     cta: "בואו נדבר",
-    guide: { href: "/case-studies/padel-crew", label: "מקרה לקוח: אפליקציה בהתאמה אישית לקבוצת פאדל" },
+    guide: { href: "/case-studies/padelo", label: "מקרה לקוח: אפליקציה בהתאמה אישית לקבוצת פאדל" },
   },
   {
     key: "ai",
