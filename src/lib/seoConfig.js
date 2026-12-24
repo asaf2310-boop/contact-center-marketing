@@ -189,7 +189,8 @@ function faqSchema(url, faqs) {
   };
 }
 
-function videoSchema(url, video) {
+// The transcript belongs only in the schema of the page that shows it.
+function videoSchema(url, video, withTranscript = false) {
   return {
     "@type": "VideoObject",
     "@id": `${url}#video`,
@@ -201,7 +202,7 @@ function videoSchema(url, video) {
     url: video.url,
     inLanguage: SITE.language,
     publisher: { "@id": orgId },
-    ...(video.transcript.length ? { transcript: video.transcript.map(([speaker, line]) => `${speaker}: ${line}`).join(" ") } : {}),
+    ...(withTranscript && video.transcript.length ? { transcript: video.transcript.map(([speaker, line]) => `${speaker}: ${line}`).join(" ") } : {}),
   };
 }
 
@@ -220,7 +221,7 @@ function caseStudySeo(item) {
       { "@type": "Article", "@id": `${url}#article`, headline, description, image: ogImageFor(path), mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language },
       breadcrumbSchema(url, [["בית", "/"], ["מקרי לקוח ופרויקטים", "/case-studies"], [item.client, path]]),
       faqSchema(url, item.faqs),
-      ...(item.video ? [videoSchema(url, item.video)] : []),
+      ...(item.video ? [videoSchema(url, item.video, true)] : []),
     ]),
   };
 }

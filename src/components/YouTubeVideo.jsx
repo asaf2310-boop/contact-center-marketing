@@ -51,7 +51,8 @@ export function OptilensInterview({ video, location, label, title, text, link, s
       </div>
       {showTranscript && video.transcript.length ? (
         <div className="yt-section__transcript">
-          <h3>תמליל קצר</h3>
+          <h3>תמליל הסרטון</h3>
+          <p className="yt-section__note">טליה היא דמות AI. הראיון עם יניב אמיתי.</p>
           {video.transcript.map(([speaker, line]) => <p key={line}><strong>{speaker}:</strong> {line}</p>)}
         </div>
       ) : null}
