@@ -98,7 +98,7 @@ export default function AppointmentComparison() {
           <SectionHeading index="05" label="שאלות" id="compare-faq-title" title="שאלות נפוצות" />
           <FaqList faqs={comparisonFaqs} />
           <p className="appointment-more">
-            להמשך קריאה: <a href="/appointment-management">מערכת ניהול התורים</a>, <a href="/guides/how-to-choose-appointment-system">המדריך לבחירת מערכת תורים</a> ו<a href="/case-studies">מקרי לקוח ופרויקטים</a>.
+            להמשך קריאה: <a href="/appointment-management">מערכת ניהול התורים</a>, <a href="/tools/appointment-cost-calculator">מחשבון עלות ניהול תורים ידני</a>, <a href="/guides/how-to-choose-appointment-system">המדריך לבחירת מערכת תורים</a> ו<a href="/case-studies">מקרי לקוח ופרויקטים</a>.
           </p>
         </section>
       </main>

@@ -8,7 +8,8 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "preview": "vite preview",
-    "test:validators": "node src/lib/israeliValidators.test.js"
+    "test:validators": "node src/lib/israeliValidators.test.js",
+    "test:calculator": "node src/lib/appointmentCost.test.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.8",

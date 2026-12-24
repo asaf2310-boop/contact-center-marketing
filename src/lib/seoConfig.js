@@ -8,7 +8,7 @@ import { optilensVideo } from "@/data/optilensVideo";
 import { optistockFaqs } from "@/data/optistockFaq";
 import { getGuideBySlug } from "@/data/guides";
 import { caseStudies, caseStudyHref } from "@/data/caseStudies";
-import { comparisonFaqs, salonFaqs, therapistFaqs } from "@/data/appointmentPageFaqs";
+import { comparisonFaqs, costCalculatorFaqs, salonFaqs, therapistFaqs } from "@/data/appointmentPageFaqs";
 import { smCompFaqs } from "@/data/smCompFaqs";
 
 const orgId = `${SITE.url}/#organization`;
@@ -124,6 +124,7 @@ const OG_IMAGES = {
   "/appointment-system-therapists-clinics": "appointment-system-therapists-clinics",
   "/appointment-system-hair-beauty-salons": "appointment-system-hair-beauty-salons",
   "/independent-appointment-system-vs-platform": "independent-appointment-system-vs-platform",
+  "/tools/appointment-cost-calculator": "appointment-cost-calculator",
   "/restaurant-reservations": "restaurant-reservations",
   "/inventory-management": "inventory-management",
   "/optistock": "optistock",
@@ -237,6 +238,11 @@ const COMPARE_URL = `${SITE.url}${COMPARE_PATH}`;
 const COMPARE_HEADLINE = "מערכת תורים עצמאית או פלטפורמת תורים? השוואה לעסקים בישראל";
 const COMPARE_TITLE = "מערכת תורים עצמאית או פלטפורמת תורים? | AllInCenter";
 const COMPARE_DESCRIPTION = "השוואה בין מערכת תורים עצמאית לפלטפורמת תורים: נתוני לקוחות, מיתוג, תשלום ומה קורה כשעוזבים. למי כל מודל מתאים, ומה לשאול לפני שחותמים.";
+
+const CALC_PATH = "/tools/appointment-cost-calculator";
+const CALC_URL = `${SITE.url}${CALC_PATH}`;
+const CALC_TITLE = "מחשבון עלות ניהול תורים ידני: כמה זמן וכסף התיאומים עולים לעסק?";
+const CALC_DESCRIPTION = "מחשבון חינמי לעסקים: כמה שעות וכסף עולים תיאום תורים ידני ואי־הגעות בשנה. חמישה מספרים, תוצאה מיד, נוסחאות גלויות, בלי הרשמה ובלי מייל.";
 
 const CASES_TITLE = "מקרי לקוח ופרויקטים: מערכות שעובדות בשטח | AllInCenter";
 const CASES_DESCRIPTION = "שני מקרי לקוח ופרויקט אחד מהשטח: מערכת תורים לקליניקה, ניהול מלאי לחנות אופטיקה ואפליקציה לקבוצת הפאדל של המייסד. מה הייתה הבעיה, מה נבנה ואיך זה עובד.";
@@ -781,6 +787,19 @@ export const routeSeo = {
       { "@type": "Article", "@id": `${COMPARE_URL}#article`, headline: COMPARE_HEADLINE, description: COMPARE_DESCRIPTION, image: ogImageFor(COMPARE_PATH), mainEntityOfPage: { "@id": `${COMPARE_URL}#webpage` }, publisher: { "@id": orgId }, author: { "@id": orgId }, datePublished: "2026-12-24", dateModified: "2026-12-24", inLanguage: SITE.language },
       breadcrumbSchema(COMPARE_URL, [["בית", "/"], ["ניהול תורים", "/appointment-management"], ["עצמאית או פלטפורמה", COMPARE_PATH]]),
       faqSchema(COMPARE_URL, comparisonFaqs),
+    ]),
+  },
+  [CALC_PATH]: {
+    title: CALC_TITLE,
+    description: CALC_DESCRIPTION,
+    canonical: CALC_URL,
+    ogImage: ogImageFor(CALC_PATH),
+    twitterCard: "summary_large_image",
+    jsonLd: graph([
+      { "@type": "WebPage", "@id": `${CALC_URL}#webpage`, url: CALC_URL, name: CALC_TITLE, description: CALC_DESCRIPTION, inLanguage: SITE.language, isPartOf: { "@id": websiteId }, mainEntity: { "@id": `${CALC_URL}#app` } },
+      { "@type": "WebApplication", "@id": `${CALC_URL}#app`, name: "מחשבון עלות ניהול תורים ידני", url: CALC_URL, description: CALC_DESCRIPTION, image: ogImageFor(CALC_PATH), applicationCategory: "BusinessApplication", operatingSystem: "Any", browserRequirements: "Requires JavaScript", isAccessibleForFree: true, inLanguage: SITE.language, offers: { "@type": "Offer", price: "0", priceCurrency: "ILS" }, publisher: { "@id": orgId } },
+      breadcrumbSchema(CALC_URL, [["בית", "/"], ["ניהול תורים", "/appointment-management"], ["מחשבון עלות", CALC_PATH]]),
+      faqSchema(CALC_URL, costCalculatorFaqs),
     ]),
   },
   "/case-studies": {

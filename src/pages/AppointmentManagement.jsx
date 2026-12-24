@@ -87,7 +87,7 @@ export default function AppointmentManagement() {
             </div>
             <div>
               <dt>לפני שבוחרים מערכת</dt>
-              <dd><a href="/guides/how-to-choose-appointment-system">מדריך: 8 דברים שכדאי לבדוק</a><br /><a href="/independent-appointment-system-vs-platform">מערכת עצמאית מול פלטפורמה</a></dd>
+              <dd><a href="/guides/how-to-choose-appointment-system">מדריך: 8 דברים שכדאי לבדוק</a><br /><a href="/independent-appointment-system-vs-platform">מערכת עצמאית מול פלטפורמה</a><br /><a href="/tools/appointment-cost-calculator">מחשבון: כמה עולה ניהול תורים ידני</a></dd>
             </div>
           </dl>
         </section>
