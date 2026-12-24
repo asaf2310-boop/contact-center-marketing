@@ -73,6 +73,9 @@ p {
 .page {
   position: relative;
   min-height: 100vh;
+  /* The page paints its own light surface: some browsers and extensions blacken only the
+     body/canvas or drop the fixed aurora layer, which left dark text on black. */
+  background-color: var(--bg);
   isolation: isolate;
 }
 
@@ -85,8 +88,7 @@ p {
   background:
     radial-gradient(52rem 32rem at 85% -8%, rgba(139, 47, 214, 0.1), transparent 60%),
     radial-gradient(46rem 30rem at -10% 22%, rgba(25, 169, 242, 0.09), transparent 60%),
-    radial-gradient(40rem 28rem at 55% 115%, rgba(139, 47, 214, 0.07), transparent 62%),
-    var(--bg);
+    radial-gradient(40rem 28rem at 55% 115%, rgba(139, 47, 214, 0.07), transparent 62%);
 }
 
 .bg-aurora::after {
