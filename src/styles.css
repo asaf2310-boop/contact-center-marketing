@@ -6703,6 +6703,11 @@ p {
 .svc-item__guide { display: block; margin-top: 14px; font-size: .95rem; }
 .ai-problem__guide { margin-top: 14px; }
 
+/* Links from existing pages to the case studies */
+.appointment-trust .appointment-section-heading a, .systems-cases a { color: #4e267d; font-weight: 800; }
+.systems-cases { margin: 0 0 34px; color: #625c75; font-size: 1.05rem; line-height: 1.8; }
+.systems-cases a { text-decoration: underline; text-underline-offset: 4px; }
+
 /* OptiStock (optical-store inventory, pre-launch) */
 .optistock-hero__visual { display: block; }
 .optistock-shot { margin: 0; }

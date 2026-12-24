@@ -246,6 +246,46 @@
       "destination": "/google-ai-visibility/index.html"
     },
     {
+      "source": "/case-studies",
+      "destination": "/case-studies/index.html"
+    },
+    {
+      "source": "/case-studies/",
+      "destination": "/case-studies/index.html"
+    },
+    {
+      "source": "/case-studies/clinic-appointments",
+      "destination": "/case-studies/clinic-appointments/index.html"
+    },
+    {
+      "source": "/case-studies/clinic-appointments/",
+      "destination": "/case-studies/clinic-appointments/index.html"
+    },
+    {
+      "source": "/case-studies/optilens-stock",
+      "destination": "/case-studies/optilens-stock/index.html"
+    },
+    {
+      "source": "/case-studies/optilens-stock/",
+      "destination": "/case-studies/optilens-stock/index.html"
+    },
+    {
+      "source": "/case-studies/padel-crew",
+      "destination": "/case-studies/padel-crew/index.html"
+    },
+    {
+      "source": "/case-studies/padel-crew/",
+      "destination": "/case-studies/padel-crew/index.html"
+    },
+    {
+      "source": "/partners/sm-comp",
+      "destination": "/partners/sm-comp/index.html"
+    },
+    {
+      "source": "/partners/sm-comp/",
+      "destination": "/partners/sm-comp/index.html"
+    },
+    {
       "source": "/stock/auth",
       "destination": "/stock/auth/index.html"
     },

@@ -137,7 +137,7 @@ export default function OptiStock() {
           <div className="appointment-section-heading">
             <span className="editorial-index">05 / MORE</span>
             <h2 id="optistock-more-title">עוד ממערכות AllInCenter</h2>
-            <p>לעסקים שאינם חנויות אופטיקה יש את <a href="/inventory-management">Stock לניהול מלאי ובקרת מחירי ספקים</a>. לקראת סוף השנה כדאי לקרוא גם את <a href="/guides/year-end-inventory-count">המדריך לספירת מלאי לסוף שנה</a>. כל המערכות נמצאות ב<a href="/systems">עמוד המערכות</a>.</p>
+            <p>לעסקים שאינם חנויות אופטיקה יש את <a href="/inventory-management">Stock לניהול מלאי ובקרת מחירי ספקים</a>. לקראת סוף השנה כדאי לקרוא גם את <a href="/guides/year-end-inventory-count">המדריך לספירת מלאי לסוף שנה</a>. כל המערכות נמצאות ב<a href="/systems">עמוד המערכות</a>. אפשר גם לקרוא על <a href="/case-studies/optilens-stock">ניהול המלאי בחנות האופטיקה אופטילנס</a>.</p>
           </div>
         </section>
 

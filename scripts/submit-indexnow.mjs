@@ -19,6 +19,11 @@ const urlList = [
   `https://${host}/guides/ai-automation-small-business`,
   `https://${host}/guides/seo-ai-visibility-business`,
   `https://${host}/google-ai-visibility`,
+  `https://${host}/case-studies`,
+  `https://${host}/case-studies/clinic-appointments`,
+  `https://${host}/case-studies/optilens-stock`,
+  `https://${host}/case-studies/padel-crew`,
+  `https://${host}/partners/sm-comp`,
 ];
 
 const response = await fetch(endpoint, {

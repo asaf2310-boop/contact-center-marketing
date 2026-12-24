@@ -114,7 +114,7 @@ export default function TherapistClinicAppointments() {
           <div className="appointment-section-heading">
             <span className="editorial-index">07 / MORE</span>
             <h2 id="therapist-links-title">זה חלק ממערכת התורים, לא מערכת נפרדת</h2>
-            <p>העמוד הזה מתמקד במטפלים ובקליניקות. כדי לראות את שאר היכולות, אפשר לקרוא על <a href="/appointment-management">מערכת ניהול תורים</a> של AllInCenter. לפני שבוחרים, יש גם מדריך: <a href="/guides/how-to-choose-appointment-system">איך לבחור מערכת ניהול תורים</a>.</p>
+            <p>העמוד הזה מתמקד במטפלים ובקליניקות. כדי לראות את שאר היכולות, אפשר לקרוא על <a href="/appointment-management">מערכת ניהול תורים</a> של AllInCenter. לפני שבוחרים, יש גם מדריך: <a href="/guides/how-to-choose-appointment-system">איך לבחור מערכת ניהול תורים</a>. דוגמה מקליניקה פעילה: <a href="/case-studies/clinic-appointments">מערכת התורים של הקליניקה של עומר שלגי</a>.</p>
           </div>
         </section>
 

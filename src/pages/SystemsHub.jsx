@@ -169,6 +169,11 @@ export default function SystemsHub() {
           ))}
         </section>
 
+        <p className="systems-cases">
+          <strong>רוצים לראות איך זה נראה אצל לקוחות?</strong>{" "}
+          <a href="/case-studies">מקרי לקוח</a>: <a href="/case-studies/clinic-appointments">מערכת תורים לקליניקה</a>, <a href="/case-studies/optilens-stock">ניהול מלאי לחנות אופטיקה</a> ו<a href="/case-studies/padel-crew">אפליקציה בהתאמה אישית לקבוצת פאדל</a>.
+        </p>
+
         <section className="hub-cta">
           <h2>רוצים לראות מערכת שמתאימה לתהליך שלכם?</h2>
           <a className="btn btn--primary" href="/#contact">לבקשת הדגמה <ArrowLeft size={17} /></a>

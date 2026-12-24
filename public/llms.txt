@@ -18,6 +18,17 @@ Contact: info@allincenter.co.il · +972-50-267-7765 · https://www.allincenter.c
 - [Services](https://www.allincenter.co.il/services): Development, automation, website/SEO
 - [Website, SEO & AI visibility](https://www.allincenter.co.il/google-ai-visibility): Sites and search-to-inquiry paths
 
+## Case studies
+
+- [Case studies](https://www.allincenter.co.il/case-studies): Real projects built by AllInCenter
+- [Omer Shalgi's clinic](https://www.allincenter.co.il/case-studies/clinic-appointments): Self-service appointment booking for patients
+- [Optilens](https://www.allincenter.co.il/case-studies/optilens-stock): Optical store that moved from manual stock lists to Stock with PriceGuard. Overcharge amounts are potential until the supplier issues a credit.
+- [Padel Crew](https://www.allincenter.co.il/case-studies/padel-crew): Custom app for a padel group: game coordination, automatic waiting list, voice scoring
+
+## Partners
+
+- [S.M. Computers](https://www.allincenter.co.il/partners/sm-comp): IT partner. S.M. Computers handles computers, network, backup and security; AllInCenter builds the management systems.
+
 ## Guides
 
 - [How to choose an appointment system](https://www.allincenter.co.il/guides/how-to-choose-appointment-system)

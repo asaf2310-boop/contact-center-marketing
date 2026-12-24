@@ -18,6 +18,9 @@ import GuideArticle from "@/pages/GuideArticle";
 import GoogleAiVisibility from "@/pages/GoogleAiVisibility";
 import SystemsHub from "@/pages/SystemsHub";
 import ServicesHub from "@/pages/ServicesHub";
+import CaseStudies from "@/pages/CaseStudies";
+import CaseStudy from "@/pages/CaseStudy";
+import SmCompPartner from "@/pages/SmCompPartner";
 import NotFoundPage from "@/pages/NotFound";
 import AppointmentBookingDemo from "@/pages/demo/AppointmentBookingDemo";
 import AppointmentAdminDemo from "@/pages/demo/AppointmentAdminDemo";
@@ -71,6 +74,9 @@ export function AppRoutes() {
         <Route path="/google-ai-visibility" element={<GoogleAiVisibility />} />
         <Route path="/systems" element={<SystemsHub />} />
         <Route path="/services" element={<ServicesHub />} />
+        <Route path="/case-studies" element={<CaseStudies />} />
+        <Route path="/case-studies/:slug" element={<CaseStudy />} />
+        <Route path="/partners/sm-comp" element={<SmCompPartner />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>

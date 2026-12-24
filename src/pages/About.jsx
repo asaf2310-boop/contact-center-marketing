@@ -185,6 +185,8 @@ export default function About() {
             </a>
             <p className="about-partner__line">
               <a href="https://sm-comp.co.il/" target="_blank" rel="noopener">ש.מ מחשבים, שירותי מחשוב לעסקים</a>
+              {" · "}
+              <a href="/partners/sm-comp">איך AllInCenter וש.מ מחשבים עובדות יחד</a>
             </p>
           </article>
         </section>

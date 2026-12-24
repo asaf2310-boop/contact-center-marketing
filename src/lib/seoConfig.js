@@ -6,6 +6,8 @@ import { appointmentGuideFaqs } from "@/data/appointmentGuideFaq";
 import { aiConsultingFaqs } from "@/data/aiConsultingFaqs";
 import { optistockFaqs } from "@/data/optistockFaq";
 import { getGuideBySlug } from "@/data/guides";
+import { caseStudies, caseStudyHref } from "@/data/caseStudies";
+import { smCompFaqs } from "@/data/smCompFaqs";
 
 const orgId = `${SITE.url}/#organization`;
 const websiteId = `${SITE.url}/#website`;
@@ -124,6 +126,11 @@ const OG_IMAGES = {
   "/guides/seo-ai-visibility-business": "guide-seo-ai-visibility-business",
   "/guides/year-end-inventory-count": "guide-year-end-inventory-count",
   "/google-ai-visibility": "google-ai-visibility",
+  "/case-studies": "case-studies",
+  "/case-studies/clinic-appointments": "case-clinic-appointments",
+  "/case-studies/optilens-stock": "case-optilens-stock",
+  "/case-studies/padel-crew": "case-padel-crew",
+  "/partners/sm-comp": "partner-sm-comp",
 };
 
 function ogImageFor(path) {
@@ -157,6 +164,48 @@ function articleSeo({ path, title, description, breadcrumbName, faq, dateModifie
     jsonLd: graph(extra),
   };
 }
+
+function breadcrumbSchema(url, items) {
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: items.map(([name, path], index) => ({ "@type": "ListItem", position: index + 1, name, item: `${SITE.url}${path}` })),
+  };
+}
+
+function faqSchema(url, faqs) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+  };
+}
+
+function caseStudySeo(item) {
+  const path = caseStudyHref(item.slug);
+  const url = `${SITE.url}${path}`;
+  const { title, description, headline } = item.seo;
+  return {
+    title,
+    description,
+    canonical: url,
+    ogImage: ogImageFor(path),
+    twitterCard: "summary_large_image",
+    jsonLd: graph([
+      { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
+      { "@type": "Article", "@id": `${url}#article`, headline, description, image: ogImageFor(path), mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language },
+      breadcrumbSchema(url, [["בית", "/"], ["מקרי לקוח", "/case-studies"], [item.client, path]]),
+      faqSchema(url, item.faqs),
+    ]),
+  };
+}
+
+const CASES_URL = `${SITE.url}/case-studies`;
+const CASES_TITLE = "מקרי לקוח: מערכות שעובדות אצל לקוחות אמיתיים | AllInCenter";
+const CASES_DESCRIPTION = "מקרי לקוח של AllInCenter: מערכת תורים לקליניקה, ניהול מלאי לחנות אופטיקה ואפליקציה לקבוצת פאדל. מה הייתה הבעיה, מה נבנה ואיך זה עובד.";
+const SM_COMP_URL = `${SITE.url}/partners/sm-comp`;
+const SM_COMP_TITLE = "AllInCenter וש.מ מחשבים: מערכות ניהול ותשתית IT לעסק";
+const SM_COMP_DESCRIPTION = "השותפות של AllInCenter וש.מ מחשבים: מערכות לניהול תורים, הזמנות ומלאי, לצד מחשוב, רשת, גיבוי ואבטחת מידע. מי עושה מה ואיך פונים.";
 
 export const routeSeo = {
   "/": {
@@ -678,6 +727,31 @@ export const routeSeo = {
         ["האם אפשר לחבר את האתר למערכת תורים או ל‑WhatsApp?", "כן. ניתן לחבר את האתר לטופס, לבוט WhatsApp, למערכת תורים או למערכת הזמנות — בהתאם לתהליך העסק."],
         ["למי השירות מתאים?", "לעסקים מקומיים ונותני שירות שלקוחות מחפשים לפי שירות ואזור, ורוצים מסלול ברור מחיפוש לפנייה או הזמנה."],
       ].map(([name,text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+    ]),
+  },
+  "/case-studies": {
+    title: CASES_TITLE,
+    description: CASES_DESCRIPTION,
+    canonical: CASES_URL,
+    ogImage: ogImageFor("/case-studies"),
+    twitterCard: "summary_large_image",
+    jsonLd: graph([
+      { "@type": "CollectionPage", "@id": `${CASES_URL}#webpage`, url: CASES_URL, name: CASES_TITLE, description: CASES_DESCRIPTION, inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
+      breadcrumbSchema(CASES_URL, [["בית", "/"], ["מקרי לקוח", "/case-studies"]]),
+      { "@type": "ItemList", "@id": `${CASES_URL}#itemlist`, name: "מקרי לקוח של AllInCenter", itemListElement: caseStudies.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.seo.headline, url: `${SITE.url}${caseStudyHref(item.slug)}` })) },
+    ]),
+  },
+  ...Object.fromEntries(caseStudies.map((item) => [caseStudyHref(item.slug), caseStudySeo(item)])),
+  "/partners/sm-comp": {
+    title: SM_COMP_TITLE,
+    description: SM_COMP_DESCRIPTION,
+    canonical: SM_COMP_URL,
+    ogImage: ogImageFor("/partners/sm-comp"),
+    twitterCard: "summary_large_image",
+    jsonLd: graph([
+      { "@type": "WebPage", "@id": `${SM_COMP_URL}#webpage`, url: SM_COMP_URL, name: SM_COMP_TITLE, description: SM_COMP_DESCRIPTION, inLanguage: SITE.language, isPartOf: { "@id": websiteId }, about: [{ "@id": orgId }, { "@type": "Organization", name: "ש.מ מחשבים", url: "https://sm-comp.co.il/" }] },
+      breadcrumbSchema(SM_COMP_URL, [["בית", "/"], ["שותפים", "/about#partners"], ["ש.מ מחשבים", "/partners/sm-comp"]]),
+      faqSchema(SM_COMP_URL, smCompFaqs),
     ]),
   },
   "/demo/appointments/booking": {

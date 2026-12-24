@@ -7,6 +7,7 @@ const links = [
   [/^\/about(?:\/|$)/, "/about", "מי אנחנו"],
   [/^\/systems(?:\/|$)/, "/systems", "מערכות"],
   [/^\/(?:services|ai|google-ai-visibility)(?:\/|$)/, "/services", "שירותים"],
+  [/^\/case-studies(?:\/|$)/, "/case-studies", "מקרי לקוח"],
   [/^\/guides(?:\/|$)/, "/guides", "מרכז הידע"],
 ];
 
