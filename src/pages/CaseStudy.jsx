@@ -90,9 +90,11 @@ export default function CaseStudy() {
               </div>
             ) : null}
           </div>
-          <div className="case-slots">
-            {built.slots.map((slot) => <CaseMediaSlot key={slot.file} {...slot} />)}
-          </div>
+          {built.slots.length ? (
+            <div className="case-slots">
+              {built.slots.map((slot) => <CaseMediaSlot key={slot.file} {...slot} />)}
+            </div>
+          ) : null}
         </section>
 
         <section className="stock-section stock-section--rule" aria-labelledby="steps-title">
@@ -106,15 +108,19 @@ export default function CaseStudy() {
 
         <section className="stock-section stock-section--rule" aria-labelledby="result-title">
           <Heading index="04" label="התוצאה" id="result-title" title={result.title} text={result.text} />
-          <dl className="case-metrics">
-            {result.metrics.map(([label, value]) => (
-              <div key={label}><dt>{label}</dt><dd><WithTodos>{value}</WithTodos></dd></div>
-            ))}
-          </dl>
-          <figure className="case-quote">
-            {item.quote.summary ? <p>{item.quote.text}</p> : <blockquote><WithTodos>{item.quote.text}</WithTodos></blockquote>}
-            <figcaption>{item.quote.by}</figcaption>
-          </figure>
+          {result.metrics.length ? (
+            <dl className="case-metrics">
+              {result.metrics.map(([label, value]) => (
+                <div key={label}><dt>{label}</dt><dd><WithTodos>{value}</WithTodos></dd></div>
+              ))}
+            </dl>
+          ) : null}
+          {item.quote ? (
+            <figure className="case-quote">
+              {item.quote.summary ? <p>{item.quote.text}</p> : <blockquote><WithTodos>{item.quote.text}</WithTodos></blockquote>}
+              <figcaption>{item.quote.by}</figcaption>
+            </figure>
+          ) : null}
         </section>
 
         <section className="appointment-faq" aria-labelledby="case-faq-title">

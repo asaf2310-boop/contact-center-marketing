@@ -552,7 +552,7 @@ export const routeSeo = {
         "@id": `${SITE.url}/inventory-management#service`,
         name: "Stock: ניהול מלאי ובקרת מחירי ספקים",
         description:
-          "מערכת לניהול מלאי לפי מחסן, עם תנועות מתועדות, סריקת ברקוד באייפון, דוחות והרשאות, ו-PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. המערכת עדיין לא זמינה לציבור.",
+          "מערכת לניהול מלאי לפי מחסן, עם תנועות מתועדות, סריקת ברקוד באייפון, דוחות והרשאות, ו-PriceGuard להשוואת חשבוניות ספקים למחירים שסוכמו. המערכת פעילה.",
         provider: { "@id": orgId },
         areaServed: SITE.areaServed,
         url: `${SITE.url}/inventory-management`,
