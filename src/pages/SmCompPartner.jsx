@@ -5,6 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import ContactForm from "@/components/ContactForm";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqList from "@/components/FaqList";
+import NoBreak from "@/components/NoBreak";
 import CaseCards from "@/components/CaseCards";
 import { smCompFaqs } from "@/data/smCompFaqs";
 import { SITE } from "@/lib/site";
@@ -87,7 +89,7 @@ export default function SmCompPartner() {
               <h3>ש.מ מחשבים</h3>
               <p>שירותי המחשוב שהעסק והמערכות שלו נשענים עליהם.</p>
               <ul className="stock-checklist">
-                {partnerServices.map((label) => <li key={label}><Check size={17} aria-hidden="true" />{label}</li>)}
+                {partnerServices.map((label) => <li key={label}><Check size={17} aria-hidden="true" /><span><NoBreak>{label}</NoBreak></span></li>)}
               </ul>
               <p className="partner-roles__links">
                 <a href="https://sm-comp.co.il/" target="_blank" rel="noopener">לאתר ש.מ מחשבים</a>
@@ -104,7 +106,7 @@ export default function SmCompPartner() {
             <p>לעסקים שצריכים גם מערכת ניהול וגם IT מסודר.</p>
           </div>
           <div className="partner-fit">
-            {audiences.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}
+            {audiences.map(([title, text]) => <article key={title}><h3>{title}</h3><p><NoBreak>{text}</NoBreak></p></article>)}
           </div>
         </section>
 
@@ -113,7 +115,7 @@ export default function SmCompPartner() {
             <div className="contact-section__copy">
               <span className="editorial-index">03 / יצירת קשר</span>
               <h2 id="partner-contact-title">הפנייה מגיעה ישירות לאסף</h2>
-              <p>אסף אריאלי, מייסד AllInCenter, חוזר אליכם. אפשר להתקשר ל-<a href={`tel:${SITE.phoneIntl}`}><bdi>{SITE.phoneDisplay}</bdi></a>, לכתוב ב-WhatsApp או להשאיר פרטים כאן.</p>
+              <p>אסף אריאלי, מייסד AllInCenter, חוזר אליכם. אפשר להתקשר <span className="nowrap">ל-<a href={`tel:${SITE.phoneIntl}`}><bdi>{SITE.phoneDisplay}</bdi></a></span>, לכתוב <span className="nowrap">ב-WhatsApp</span> או להשאיר פרטים כאן.</p>
               <WhatsAppLink className="contact-section__whatsapp" location="partner-sm-comp-contact" message={WHATSAPP_MESSAGE}>כתבו לאסף ב-WhatsApp</WhatsAppLink>
             </div>
             <ContactForm
@@ -132,7 +134,7 @@ export default function SmCompPartner() {
             <h2 id="partner-cases-title">מערכות שכבר בנינו</h2>
           </div>
           <CaseCards />
-          <p className="case-more__all"><a href="/case-studies">לכל מקרי הלקוח <ArrowLeft size={16} aria-hidden="true" /></a></p>
+          <p className="case-more__all"><a href="/case-studies">לכל הסיפורים מהשטח <ArrowLeft size={16} aria-hidden="true" /></a></p>
         </section>
 
         <section className="appointment-faq" aria-labelledby="partner-faq-title">
@@ -140,11 +142,7 @@ export default function SmCompPartner() {
             <span className="editorial-index">05 / שאלות נפוצות</span>
             <h2 id="partner-faq-title">שאלות על השותפות</h2>
           </div>
-          <div className="appointment-faq__list">
-            {smCompFaqs.map(([question, answer], index) => (
-              <details key={question}><summary><span>{String(index + 1).padStart(2, "0")}</span>{question}</summary><p>{answer}</p></details>
-            ))}
-          </div>
+          <FaqList faqs={smCompFaqs} />
         </section>
       </main>
       <SiteFooter />

@@ -16,27 +16,27 @@ export default function CaseStudies() {
         <section className="stock-hero case-hero case-hero--hub" aria-labelledby="cases-title">
           <Breadcrumbs items={[["בית", "/"], ["מקרי לקוח"]]} />
           <div className="stock-hero__copy">
-            <p className="stock-hero__eyebrow">מקרי לקוח</p>
-            <h1 id="cases-title">מערכות שעובדות<br />אצל לקוחות אמיתיים</h1>
-            <p className="stock-hero__lead">כל מקרה כאן מתאר בעיה אמיתית, את המערכת שנבנתה סביבה, ומה קורה איתה בשטח.</p>
+            <p className="stock-hero__eyebrow">שני מקרי לקוח ופרויקט אחד מהשטח</p>
+            <h1 id="cases-title">מערכות שעובדות<br />בשטח</h1>
+            <p className="stock-hero__lead">כל סיפור כאן מתאר בעיה אמיתית, את המערכת שנבנתה סביבה, ומה קורה איתה בשטח.</p>
           </div>
           <ol className="case-index">
             {caseStudies.map((item, index) => (
               <li key={item.slug}>
-                <a href={`#${item.slug}`}><span aria-hidden="true">0{index + 1}</span><strong>{item.client}</strong><small>{item.field}</small></a>
+                <a href={`#${item.slug}`}><span aria-hidden="true">0{index + 1}</span><strong>{item.client}</strong><small>{item.kind} · {item.field}</small></a>
               </li>
             ))}
           </ol>
         </section>
 
-        <section className="stock-section case-list" aria-label="שלושה מקרי לקוח">
+        <section className="stock-section case-list" aria-label="שני מקרי לקוח ופרויקט אחד מהשטח">
           {caseStudies.map((item, index) => (
             <article className={`case-feature${index % 2 ? " case-feature--reverse" : ""}`} id={item.slug} key={item.slug}>
               <div className="case-feature__visual">
                 <CaseVisual item={item} />
               </div>
               <div className="case-feature__copy">
-                <span className="editorial-index">0{index + 1} / {item.field}</span>
+                <span className="editorial-index">0{index + 1} / {item.kind} · {item.field}</span>
                 <h2>{item.client}</h2>
                 <p>{item.summary}</p>
                 <a className="btn btn--ghost" href={caseStudyHref(item.slug)} aria-label={`לסיפור המלא: ${item.client}`}>לסיפור המלא <ArrowLeft size={16} aria-hidden="true" /></a>

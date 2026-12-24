@@ -20,10 +20,10 @@ Contact: info@allincenter.co.il · +972-50-267-7765 · https://www.allincenter.c
 
 ## Case studies
 
-- [Case studies](https://www.allincenter.co.il/case-studies): Real projects built by AllInCenter
+- [Case studies](https://www.allincenter.co.il/case-studies): Two client cases and one in-house project built by AllInCenter
 - [Holistic, Omer Shalgi's clinic](https://www.allincenter.co.il/case-studies/clinic-appointments): Self-service appointment booking for patients
 - [Optilens](https://www.allincenter.co.il/case-studies/optilens-stock): Optical store that had no inventory management and now runs OptiStock (inventory by model, color and size)
-- [Padelo](https://www.allincenter.co.il/case-studies/padelo): Custom app for the padel group of AllInCenter's founder and friends: game coordination, automatic waiting list, voice scoring
+- [Padelo](https://www.allincenter.co.il/case-studies/padelo): In-house project, not a client case. Custom app for the padel group of AllInCenter's founder and friends: game coordination, automatic waiting list, voice scoring
 
 ## Partners
 

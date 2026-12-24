@@ -14,7 +14,8 @@ export default function CaseCards({ exclude }) {
     <div className="case-cards">
       {caseStudies.filter((item) => item.slug !== exclude).map((item) => (
         <article className="case-card" key={item.slug}>
-          <span>{item.field}</span>
+          <div className="case-card__visual"><CaseVisual item={item} /></div>
+          <span>{item.kind} · {item.field}</span>
           <h3>{item.client}</h3>
           <p>{item.summary}</p>
           <a href={caseStudyHref(item.slug)} aria-label={`לסיפור המלא: ${item.client}`}>לסיפור המלא <ArrowLeft size={16} aria-hidden="true" /></a>

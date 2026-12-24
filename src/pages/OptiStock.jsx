@@ -74,7 +74,7 @@ export default function OptiStock() {
             </ul>
           </div>
           <div className="stock-hero__visual optistock-hero__visual">
-            <Screen name="dashboard" eager width={1440} height={1240} alt="דשבורד OptiStock: יחידות ודגמים במלאי, פריטים במלאי נמוך ופריטים שאזלו, ומוצרים שדורשים טיפול" />
+            <Screen name="overview" eager width={1440} height={1240} alt="דשבורד OptiStock: יחידות ודגמים במלאי, פריטים במלאי נמוך ופריטים שאזלו, ומוצרים שדורשים טיפול" />
           </div>
           <p className="stock-hero__caption">צילומי מסך מהמערכת בסביבת פיתוח. הנתונים הם נתוני הדגמה.</p>
         </section>
@@ -104,7 +104,7 @@ export default function OptiStock() {
             <ul className="stock-checklist">
               {points.map((point) => <li key={point}><Check size={17} aria-hidden="true" />{point}</li>)}
             </ul>
-            <Screen name="receiving" width={1440} height={1298} alt="קליטת מלאי ב-OptiStock: בדיקה לפני קליטה, עם ספק, מוצרים, כמויות וסיכום לפני מע״מ" caption="קליטת סחורה: בודקים ומאשרים לפני שהמלאי משתנה" />
+            <Screen name="intake" width={1440} height={1256} alt="קליטת מלאי ב-OptiStock: בדיקה לפני קליטה, עם ספק, מוצרים, כמויות וסיכום לפני מע״מ" caption="קליטת סחורה: בודקים ומאשרים לפני שהמלאי משתנה" />
           </div>
           <aside className="guide-callout optistock-soon">
             <strong>סריקת חשבוניות ספק</strong>

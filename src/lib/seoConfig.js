@@ -201,8 +201,8 @@ function caseStudySeo(item) {
 }
 
 const CASES_URL = `${SITE.url}/case-studies`;
-const CASES_TITLE = "מקרי לקוח: מערכות שעובדות אצל לקוחות אמיתיים | AllInCenter";
-const CASES_DESCRIPTION = "מקרי לקוח של AllInCenter: מערכת תורים לקליניקה, ניהול מלאי לחנות אופטיקה ואפליקציה לקבוצת פאדל. מה הייתה הבעיה, מה נבנה ואיך זה עובד.";
+const CASES_TITLE = "מקרי לקוח ופרויקטים: מערכות שעובדות בשטח | AllInCenter";
+const CASES_DESCRIPTION = "שני מקרי לקוח ופרויקט אחד מהשטח: מערכת תורים לקליניקה, ניהול מלאי לחנות אופטיקה ואפליקציה לקבוצת הפאדל של המייסד. מה הייתה הבעיה, מה נבנה ואיך זה עובד.";
 const SM_COMP_URL = `${SITE.url}/partners/sm-comp`;
 const SM_COMP_TITLE = "AllInCenter וש.מ מחשבים: מערכות ניהול ותשתית IT לעסק";
 const SM_COMP_DESCRIPTION = "השותפות של AllInCenter וש.מ מחשבים: מערכות לניהול תורים, הזמנות ומלאי, לצד מחשוב, רשת, גיבוי ואבטחת מידע. מי עושה מה ואיך פונים.";
@@ -738,7 +738,7 @@ export const routeSeo = {
     jsonLd: graph([
       { "@type": "CollectionPage", "@id": `${CASES_URL}#webpage`, url: CASES_URL, name: CASES_TITLE, description: CASES_DESCRIPTION, inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
       breadcrumbSchema(CASES_URL, [["בית", "/"], ["מקרי לקוח", "/case-studies"]]),
-      { "@type": "ItemList", "@id": `${CASES_URL}#itemlist`, name: "מקרי לקוח של AllInCenter", itemListElement: caseStudies.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.seo.headline, url: `${SITE.url}${caseStudyHref(item.slug)}` })) },
+      { "@type": "ItemList", "@id": `${CASES_URL}#itemlist`, name: "מקרי לקוח ופרויקטים של AllInCenter", itemListElement: caseStudies.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.seo.headline, url: `${SITE.url}${caseStudyHref(item.slug)}` })) },
     ]),
   },
   ...Object.fromEntries(caseStudies.map((item) => [caseStudyHref(item.slug), caseStudySeo(item)])),

@@ -142,7 +142,7 @@ export default function Agreement() {
             </p>
           )}
           <p className="agreement-muted">
-            ניצור קשר בקרוב לתיאום המשך העבודה. לשאלות: {AGREEMENT_PROVIDER.phoneDisplay}
+            ניצור קשר בקרוב לתיאום המשך העבודה. לשאלות: <span className="nowrap">{AGREEMENT_PROVIDER.phoneDisplay}</span>
           </p>
           <Link to="/" className="primary-btn">
             חזרה לאתר
@@ -329,7 +329,7 @@ export default function Agreement() {
                         ) : (
                           <>
                             העבירו <strong>{bitDetails.amountDisplay}</strong> לטלפון{" "}
-                            <strong>{bitDetails.phoneDisplay || AGREEMENT_PROVIDER.phoneDisplay}</strong>
+                            <strong className="nowrap">{bitDetails.phoneDisplay || AGREEMENT_PROVIDER.phoneDisplay}</strong>
                           </>
                         )}
                       </p>

@@ -5,7 +5,7 @@ const media = {
   "restaurant-reservation-system": ["home-restaurant-dashboard.jpg", "לוח הבקרה של מערכת ההזמנות למסעדות"],
   "ai-automation-small-business": ["guide-ai-editorial.webp", "המחשה רעיונית של פנייה, מיון והעברה לטיפול"],
   "seo-ai-visibility-business": ["guide-seo-editorial.webp", "המחשה רעיונית של שכבות מידע באתר וגילוי בחיפוש"],
-  "year-end-inventory-count": ["optistock/optistock-receiving.webp", "קליטת סחורה במערכת מלאי, עם בדיקה לפני אישור (OptiStock, נתוני הדגמה)", 1440, 1298],
+  "year-end-inventory-count": ["optistock/optistock-intake.webp", "קליטת סחורה במערכת מלאי, עם בדיקה לפני אישור (OptiStock, נתוני הדגמה)", 1440, 1256],
 };
 function Screenshot({ file, caption, hero = false, conceptual = false, width, height }) {
   return <figure className={`ge-media ${conceptual ? "ge-media-concept" : "ge-media-product"}`}>

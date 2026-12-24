@@ -1,10 +1,11 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, Star, X } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import FaqList from "@/components/FaqList";
 import WithTodos from "@/components/WithTodos";
 import CaseCards, { CaseVisual } from "@/components/CaseCards";
 import { CaseMediaSlot, CasePhone, CaseScreen } from "@/components/CaseMedia";
@@ -19,6 +20,50 @@ function Heading({ index, label, id, title, text }) {
       <h2 id={id}>{title}</h2>
       {text ? <p><WithTodos>{text}</WithTodos></p> : null}
     </div>
+  );
+}
+
+function CompareList({ title, items, icon: Icon, className }) {
+  return (
+    <div className={className}>
+      <h3>{title}</h3>
+      <ul>{items.map((text) => <li key={text}><Icon size={17} aria-hidden="true" />{text}</li>)}</ul>
+    </div>
+  );
+}
+
+// Every part is optional: a case shows only what is approved for it.
+function CaseResult({ metrics, points, compare, review }) {
+  return (
+    <>
+      {metrics || points ? (
+        <dl className="case-metrics">
+          {metrics?.map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd className="case-metrics__value"><WithTodos>{value}</WithTodos></dd></div>
+          ))}
+          {points?.map(([label, text]) => (
+            <div key={label}><dt>{label}</dt><dd className="case-metrics__text">{text}</dd></div>
+          ))}
+        </dl>
+      ) : null}
+      {compare ? (
+        <div className="case-compare">
+          <CompareList title="לפני המערכת" items={compare.before} icon={X} />
+          <CompareList title="היום" items={compare.after} icon={Check} className="case-compare__after" />
+        </div>
+      ) : null}
+      {review ? (
+        <figure className="case-review">
+          <div className="case-review__stars" role="img" aria-label={`דירוג ${review.stars} מתוך 5 כוכבים בביקורת Google`}>
+            {Array.from({ length: 5 }, (_, index) => (
+              <Star key={index} size={26} aria-hidden="true" className={index < review.stars ? "is-on" : undefined} />
+            ))}
+          </div>
+          <p>{review.text}</p>
+          <figcaption>{review.by}</figcaption>
+        </figure>
+      ) : null}
+    </>
   );
 }
 
@@ -37,7 +82,7 @@ export default function CaseStudy() {
         <section className="stock-hero case-hero" aria-labelledby="case-title">
           <Breadcrumbs items={[["בית", "/"], ["מקרי לקוח", "/case-studies"], [item.client]]} />
           <div className="stock-hero__copy">
-            <p className="stock-hero__eyebrow">מקרה לקוח · {item.field}</p>
+            <p className="stock-hero__eyebrow">{item.kind} · {item.field}</p>
             <h1 id="case-title">{item.title} <span>{item.titleAccent}</span></h1>
             <p className="stock-hero__lead">{item.lead}</p>
             <div className="appointment-actions">
@@ -108,28 +153,12 @@ export default function CaseStudy() {
 
         <section className="stock-section stock-section--rule" aria-labelledby="result-title">
           <Heading index="04" label="התוצאה" id="result-title" title={result.title} text={result.text} />
-          {result.metrics.length ? (
-            <dl className="case-metrics">
-              {result.metrics.map(([label, value]) => (
-                <div key={label}><dt>{label}</dt><dd><WithTodos>{value}</WithTodos></dd></div>
-              ))}
-            </dl>
-          ) : null}
-          {item.quote ? (
-            <figure className="case-quote">
-              {item.quote.summary ? <p>{item.quote.text}</p> : <blockquote><WithTodos>{item.quote.text}</WithTodos></blockquote>}
-              <figcaption>{item.quote.by}</figcaption>
-            </figure>
-          ) : null}
+          <CaseResult {...result} />
         </section>
 
         <section className="appointment-faq" aria-labelledby="case-faq-title">
           <Heading index="05" label="שאלות נפוצות" id="case-faq-title" title="שאלות שעסק דומה שואל" />
-          <div className="appointment-faq__list">
-            {item.faqs.map(([question, answer], index) => (
-              <details key={question}><summary><span>{String(index + 1).padStart(2, "0")}</span>{question}</summary><p>{answer}</p></details>
-            ))}
-          </div>
+          <FaqList faqs={item.faqs} />
         </section>
 
         <section className="appointment-conversion case-conversion" aria-labelledby="case-cta-title">
@@ -143,9 +172,9 @@ export default function CaseStudy() {
         </section>
 
         <section className="stock-section case-more" aria-labelledby="more-title">
-          <Heading index="07" label="עוד מהשטח" id="more-title" title="מקרי לקוח נוספים" />
+          <Heading index="07" label="עוד מהשטח" id="more-title" title="עוד סיפורים מהשטח" />
           <CaseCards exclude={item.slug} />
-          <p className="case-more__all"><a href="/case-studies">לכל מקרי הלקוח <ArrowLeft size={16} aria-hidden="true" /></a></p>
+          <p className="case-more__all"><a href="/case-studies">לכל הסיפורים מהשטח <ArrowLeft size={16} aria-hidden="true" /></a></p>
         </section>
       </main>
       <SiteFooter />
