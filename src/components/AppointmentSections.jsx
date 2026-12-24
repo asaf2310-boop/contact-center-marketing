@@ -14,11 +14,12 @@ export function SectionHeading({ index, label, id, title, children }) {
   );
 }
 
+// items: [title, text, AllInCenter's own answer (optional)]
 export function NumberedList({ items }) {
   return (
     <div className="appointment-pain-list">
-      {items.map(([title, text], index) => (
-        <article key={title}><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{text}</p></div></article>
+      {items.map(([title, text, answer], index) => (
+        <article key={title}><span aria-hidden="true">0{index + 1}</span><div><h3>{title}</h3><p>{text}</p>{answer ? <p className="appointment-answer"><strong>אצלנו:</strong> {answer}</p> : null}</div></article>
       ))}
     </div>
   );

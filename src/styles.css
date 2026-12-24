@@ -102,8 +102,9 @@ p {
 
 /* ---------- טיפוגרפיה משותפת ---------- */
 
+/* These gradient stops keep 3:1 on light backgrounds and on the dark ones that some browsers force. */
 .gradient-text {
-  background: linear-gradient(105deg, #8b2fd6 5%, #4a5df0 50%, #19a9f2 95%);
+  background: linear-gradient(105deg, #a653ea 5%, #6070f0 50%, #0a80c2 95%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -162,7 +163,7 @@ p {
 }
 
 .btn--primary {
-  background: linear-gradient(120deg, var(--violet-deep), var(--violet) 55%, var(--blue));
+  background: linear-gradient(120deg, var(--violet-deep), var(--violet) 55%, #0b74b0);
   color: #fff;
   box-shadow: 0 12px 30px rgba(139, 47, 214, 0.32);
   position: relative;
@@ -291,7 +292,7 @@ p {
 }
 
 .nav__brand b {
-  color: var(--blue);
+  color: #0b78b6;
 }
 
 .nav__links {
@@ -2687,7 +2688,7 @@ p {
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: #0284c7;
+  color: #0369a1;
   text-transform: uppercase;
 }
 
@@ -2723,7 +2724,7 @@ p {
   font-size: 1.9rem;
   font-weight: 900;
   line-height: 1.15;
-  background: linear-gradient(120deg, #8b2fd6, #19a9f2);
+  background: linear-gradient(120deg, #9a45e0, #0a80c2);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -5288,7 +5289,8 @@ p {
   border-radius: 30px;
   background:
     radial-gradient(circle at 96% 4%, rgba(169, 74, 255, .13), transparent 31%),
-    linear-gradient(135deg, #fff 0%, #faf8ff 54%, #f4f8ff 100%);
+    linear-gradient(135deg, #fff 0%, #faf8ff 54%, #f4f8ff 100%),
+    #faf8ff;
   box-shadow: 0 28px 80px rgba(42, 25, 73, .09);
 }
 .appointment-product-hero::after,
@@ -5336,7 +5338,7 @@ p {
 }
 .appointment-product-hero h1 span,
 .restaurant-product-hero h1 span {
-  background: linear-gradient(100deg, #7d25ca, #5d45db 55%, #119fd7);
+  background: linear-gradient(100deg, #9a45e0, #6a68ea 55%, #0a80c2);
   background-clip: text;
   color: transparent;
 }
