@@ -4,6 +4,7 @@ import { appointmentFaqs } from "@/data/appointmentFaqs";
 import { restaurantFaqs } from "@/data/restaurantFaqs";
 import { appointmentGuideFaqs } from "@/data/appointmentGuideFaq";
 import { aiConsultingFaqs } from "@/data/aiConsultingFaqs";
+import { optilensVideo } from "@/data/optilensVideo";
 import { optistockFaqs } from "@/data/optistockFaq";
 import { getGuideBySlug } from "@/data/guides";
 import { caseStudies, caseStudyHref } from "@/data/caseStudies";
@@ -187,6 +188,22 @@ function faqSchema(url, faqs) {
   };
 }
 
+function videoSchema(url, video) {
+  return {
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    name: video.title,
+    description: video.description,
+    uploadDate: video.uploadDate,
+    thumbnailUrl: [`${SITE.url}${video.poster}`],
+    embedUrl: `https://www.youtube.com/embed/${video.id}`,
+    url: video.url,
+    inLanguage: SITE.language,
+    publisher: { "@id": orgId },
+    ...(video.transcript.length ? { transcript: video.transcript.map(([speaker, line]) => `${speaker}: ${line}`).join(" ") } : {}),
+  };
+}
+
 function caseStudySeo(item) {
   const path = caseStudyHref(item.slug);
   const url = `${SITE.url}${path}`;
@@ -202,6 +219,7 @@ function caseStudySeo(item) {
       { "@type": "Article", "@id": `${url}#article`, headline, description, image: ogImageFor(path), mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language },
       breadcrumbSchema(url, [["בית", "/"], ["מקרי לקוח ופרויקטים", "/case-studies"], [item.client, path]]),
       faqSchema(url, item.faqs),
+      ...(item.video ? [videoSchema(url, item.video)] : []),
     ]),
   };
 }
@@ -609,6 +627,7 @@ export const routeSeo = {
         areaServed: SITE.areaServed,
         url: `${SITE.url}/optistock`,
       },
+      videoSchema(`${SITE.url}/optistock`, optilensVideo),
       {
         "@type": "BreadcrumbList",
         "@id": `${SITE.url}/optistock#breadcrumb`,

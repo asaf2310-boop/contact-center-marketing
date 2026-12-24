@@ -243,3 +243,21 @@
   .model-table td + td { border-top: 1px solid #ece7f3; }
   .model-table td b { display: block; color: #6d3fb0; font-size: .85rem; }
 }
+
+/* YouTube interview: portrait phone frame beside the text, stacked on mobile */
+.yt-section { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px 56px; align-items: center; }
+.yt-frame { position: relative; width: 100%; max-width: 300px; aspect-ratio: 9 / 16; margin-inline: auto; overflow: hidden; border: 8px solid #1d1235; border-radius: 34px; background: #1d1235; box-shadow: 0 24px 60px rgba(35, 16, 66, .2); }
+.yt-frame img, .yt-frame iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; border-radius: 26px; }
+.yt-frame .case-video__play { border-radius: 26px; }
+.yt-section__copy { max-width: 620px; }
+.yt-section__copy h2 { margin: 12px 0 14px; color: #1d1235; font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem); line-height: 1.2; }
+.yt-section__copy p { color: #544c62; font-size: 1.05rem; line-height: 1.75; }
+.yt-section__copy .yt-section__note { margin-top: 12px; padding-inline-start: 14px; border-inline-start: 3px solid #8b2fd6; color: #352d4c; font-size: .95rem; }
+.yt-section__links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
+.yt-section__links a { color: #6321aa; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.yt-section__transcript { grid-column: 1 / -1; max-width: 760px; color: #544c62; line-height: 1.75; }
+.yt-section__transcript h3 { margin-bottom: 8px; color: #1d1235; font-size: 1.1rem; }
+@media (max-width: 760px) {
+  .yt-section { grid-template-columns: minmax(0, 1fr); }
+  .yt-section__copy { order: -1; }
+}

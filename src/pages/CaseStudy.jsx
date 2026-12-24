@@ -10,6 +10,7 @@ import FaqList from "@/components/FaqList";
 import WithTodos from "@/components/WithTodos";
 import CaseCards, { CaseVisual } from "@/components/CaseCards";
 import { CaseMediaSlot, CasePhone, CaseScreen } from "@/components/CaseMedia";
+import { OptilensInterview } from "@/components/YouTubeVideo";
 import NotFoundPage from "@/pages/NotFound";
 import { getCaseStudy } from "@/data/caseStudies";
 import "@/case-studies.css";
@@ -96,6 +97,17 @@ export default function CaseStudy() {
             </div>
           </dl>
         </section>
+
+        {item.video ? (
+          <OptilensInterview
+            video={item.video}
+            location={location}
+            label="וידאו"
+            title="יניב מספר על העבודה עם OptiStock"
+            text="ראיון קצר עם יניב פרחי, הבעלים של אופטילנס, על ניהול המלאי בחנות."
+            showTranscript
+          />
+        ) : null}
 
         <section className="stock-section" aria-labelledby="problem-title">
           <Heading index="01" label="הבעיה" id="problem-title" title={problem.title} text={problem.text} />

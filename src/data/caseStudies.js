@@ -1,3 +1,5 @@
+import { optilensVideo } from "@/data/optilensVideo";
+
 /**
  * Single source for /case-studies, the three case pages and their structured data.
  *
@@ -108,6 +110,7 @@ export const caseStudies = [
     title: "אופטילנס",
     titleAccent: "מחנות בלי ניהול מלאי למערכת אחת",
     lead: "לפני המערכת לא נוהל בחנות מלאי. היום הוא מנוהל ב-OptiStock, מערכת שנבנתה לחנויות אופטיקה: כל מסגרת לפי דגם, צבע ומידה, וקליטת סחורה מסריקת חשבונית הספק.",
+    video: optilensVideo,
     system: { href: "/optistock", label: "OptiStock לחנויות אופטיקה", cta: "לעמוד של OptiStock" },
     seo: {
       title: "אופטילנס: ניהול מלאי לחנות אופטיקה עם OptiStock | AllInCenter",

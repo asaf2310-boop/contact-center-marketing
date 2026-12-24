@@ -5,6 +5,8 @@ import SiteFooter from "@/components/SiteFooter";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import InstagramLink from "@/components/InstagramLink";
 import ContactForm from "@/components/ContactForm";
+import { OptilensInterview } from "@/components/YouTubeVideo";
+import { optilensVideo } from "@/data/optilensVideo";
 import { optistockFaqs } from "@/data/optistockFaq";
 
 const shot = (name) => `/assets/optistock/optistock-${name}.webp`;
@@ -112,10 +114,19 @@ export default function OptiStock() {
           </aside>
         </section>
 
+        <OptilensInterview
+          video={optilensVideo}
+          location="optistock"
+          label="04 / VIDEO"
+          title="יניב מאופטילנס מספר על העבודה עם OptiStock"
+          text="ראיון קצר עם הבעלים של חנות אופטיקה שמנהלת את המלאי שלה ב-OptiStock."
+          link={["/case-studies/optilens-stock", "לסיפור המלא של אופטילנס"]}
+        />
+
         <section className="stock-section stock-section--rule stock-waitlist" id="contact" aria-labelledby="optistock-cta-title">
           <div className="contact-section">
             <div className="contact-section__copy">
-              <span className="editorial-index">04 / DEMO</span>
+              <span className="editorial-index">05 / DEMO</span>
               <h2 id="optistock-cta-title">רוצים לראות את OptiStock בחנות שלכם?</h2>
               <p>השאירו פרטים וספרו איך אתם מנהלים היום את מלאי המסגרות. נחזור אליכם לתיאום הדגמה ולהצעת מחיר שמתאימה לחנות.</p>
               <WhatsAppLink className="contact-section__whatsapp" location="optistock" message="היי, אשמח לשמוע על OptiStock לניהול מלאי בחנות אופטיקה">דברו איתנו ב-WhatsApp</WhatsAppLink>
@@ -135,7 +146,7 @@ export default function OptiStock() {
 
         <section className="stock-section stock-section--rule" aria-labelledby="optistock-more-title">
           <div className="appointment-section-heading">
-            <span className="editorial-index">05 / MORE</span>
+            <span className="editorial-index">06 / MORE</span>
             <h2 id="optistock-more-title">עוד ממערכות AllInCenter</h2>
             <p>לעסקים שאינם חנויות אופטיקה יש את <a href="/inventory-management">Stock לניהול מלאי ובקרת מחירי ספקים</a>. לקראת סוף השנה כדאי לקרוא גם את <a href="/guides/year-end-inventory-count">המדריך לספירת מלאי לסוף שנה</a>. כל המערכות נמצאות ב<a href="/systems">עמוד המערכות</a>. אפשר גם לקרוא על <a href="/case-studies/optilens-stock">ניהול המלאי בחנות האופטיקה אופטילנס</a>.</p>
           </div>
@@ -143,7 +154,7 @@ export default function OptiStock() {
 
         <section className="appointment-faq" aria-labelledby="optistock-faq-title">
           <div className="appointment-section-heading">
-            <span className="editorial-index">06 / FAQ</span>
+            <span className="editorial-index">07 / FAQ</span>
             <h2 id="optistock-faq-title">שאלות נפוצות</h2>
           </div>
           <div className="appointment-faq__list">
