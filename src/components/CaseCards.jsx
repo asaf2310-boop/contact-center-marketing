@@ -1,9 +1,10 @@
 import React from "react";
 import { ArrowLeft } from "lucide-react";
 import { caseStudies, caseStudyHref } from "@/data/caseStudies";
-import { CasePhone, PadelDiagram } from "@/components/CaseMedia";
+import { CasePhone, CaseScreen, PadelDiagram } from "@/components/CaseMedia";
 
 export function CaseVisual({ item }) {
+  if (item.heroWide) return <CaseScreen {...item.heroWide} />;
   if (!item.heroShots) return <PadelDiagram />;
   return item.heroShots.map((shot) => <CasePhone key={shot.src} {...shot} />);
 }

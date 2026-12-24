@@ -96,6 +96,8 @@
 .case-feature__visual .stock-phone { width: min(42%, 230px); }
 .case-feature__visual .stock-phone + .stock-phone { margin-top: 40px; }
 .case-feature__visual .stock-phone img { background: #f7f3ee; box-shadow: 0 20px 44px -16px rgba(20, 8, 44, .42); }
+.case-page .stock-hero__visual .optistock-shot { width: 100%; }
+.case-feature__visual .optistock-shot { width: min(100%, 520px); }
 .case-feature__visual .case-diagram { align-self: center; margin-bottom: 44px; }
 .case-feature--reverse .case-feature__visual { order: 2; }
 .case-feature__copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 40px clamp(24px, 4vw, 60px); }

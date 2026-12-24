@@ -21,6 +21,25 @@ export function CasePhone({ src, srcLarge, alt, caption, eager = false }) {
   );
 }
 
+// Landscape system screen. Same markup and styling as the OptiStock product page.
+export function CaseScreen({ src, srcSmall, width, height, alt, caption, eager = false }) {
+  return (
+    <figure className="optistock-shot">
+      <img
+        src={src}
+        srcSet={`${srcSmall} 800w, ${src} ${width}w`}
+        sizes="(max-width: 900px) 100vw, 640px"
+        alt={alt}
+        width={width}
+        height={height}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+      />
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
 // Placeholder for media that still has to come from the client.
 // Once the file exists in public/assets/case-studies, set `ready: true` on the item in src/data/caseStudies.js.
 export function CaseMediaSlot({ file, width, height, alt, todo, ready = false, transcript }) {

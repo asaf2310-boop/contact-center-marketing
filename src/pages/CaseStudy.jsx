@@ -7,7 +7,7 @@ import WhatsAppLink from "@/components/WhatsAppLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import WithTodos from "@/components/WithTodos";
 import CaseCards, { CaseVisual } from "@/components/CaseCards";
-import { CaseMediaSlot, CasePhone } from "@/components/CaseMedia";
+import { CaseMediaSlot, CasePhone, CaseScreen } from "@/components/CaseMedia";
 import NotFoundPage from "@/pages/NotFound";
 import { getCaseStudy } from "@/data/caseStudies";
 import "@/case-studies.css";
@@ -72,12 +72,18 @@ export default function CaseStudy() {
 
         <section className="stock-section stock-section--rule" id="built" aria-labelledby="built-title">
           <Heading index="02" label="מה בנינו" id="built-title" title={built.title} text={built.text} />
-          <div className={built.shots ? "stock-split" : "case-built"}>
+          <div className={built.shots || built.wideShots ? "stock-split" : "case-built"}>
             <ul className="stock-checklist case-points">
               {built.points.map(([title, text]) => (
                 <li key={title}><Check size={17} aria-hidden="true" /><div><h3>{title}</h3><p><WithTodos>{text}</WithTodos></p></div></li>
               ))}
             </ul>
+            {built.wideShots ? (
+              <div>
+                {built.wideShots.map((shot) => <CaseScreen key={shot.src} {...shot} />)}
+                <p className="case-note">{built.shotsNote}</p>
+              </div>
+            ) : null}
             {built.shots ? (
               <div>
                 <div className="stock-phones">
