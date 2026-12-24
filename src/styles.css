@@ -4492,13 +4492,13 @@ p {
 .home-editorial .home-hero__frame-bar,.home-editorial .editorial-product__chrome { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-bottom: 1px solid #e8e6ee; background: #fff; direction: ltr; }
 .home-editorial .home-hero__frame-bar span,.home-editorial .editorial-product__chrome span { width: 7px; height: 7px; border-radius: 50%; background: #d7d3df; }
 .home-editorial .home-hero__frame-bar span:first-child,.home-editorial .editorial-product__chrome span:first-child { background: var(--home-purple); }
-.home-editorial .home-hero__frame-bar small,.home-editorial .editorial-product__chrome small { margin-left: auto; color: #756d82; font-size: .62rem; font-weight: 800; letter-spacing: .12em; }
+.home-editorial .home-hero__frame-bar small,.home-editorial .editorial-product__chrome small { margin-left: auto; color: #544c62; font-size: .62rem; font-weight: 800; letter-spacing: .12em; }
 .home-editorial .home-hero__frame img { display: block; width: 100%; aspect-ratio: 16/9.1; object-fit: cover; object-position: top; }
 .home-editorial .home-status-card { position: absolute; z-index: 4; right: -26px; bottom: 30px; display: grid; grid-template-columns: auto 1fr auto; gap: 11px; align-items: center; min-width: 248px; padding: 14px 15px; border: 1px solid rgba(16,10,38,.12); border-radius: 7px; background: #fff; color: #211638; box-shadow: 0 14px 34px rgba(7,3,20,.2); }
 .home-editorial .home-status-card svg { color: #128c7e; }
 .home-editorial .home-status-card div { display: grid; gap: 2px; }
 .home-editorial .home-status-card strong { font-size: .82rem; }
-.home-editorial .home-status-card span { color: #777080; font-size: .72rem; }
+.home-editorial .home-status-card span { color: #544c62; font-size: .72rem; }
 .home-editorial .home-status-card i { width: 7px; height: 7px; border-radius: 50%; background: #21b86b; }
 .home-editorial .home-hero__serial { position: absolute; top: 17px; left: 4px; color: rgba(255,255,255,.44); font-size: .68rem; font-weight: 800; letter-spacing: .18em; writing-mode: vertical-rl; }
 .home-editorial .home-journey { position: absolute; z-index: 4; right: 0; bottom: 35px; left: 0; display: flex; align-items: center; gap: 13px; direction: ltr; color: #5c5369; font-size: .66rem; font-weight: 900; letter-spacing: .13em; }
