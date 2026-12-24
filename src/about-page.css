@@ -456,3 +456,6 @@
 @media (prefers-reduced-motion: reduce) {
   .about-page * { transition: none !important; }
 }
+
+.about-page .about-entity__social { margin-top: 8px; }
+.about-page .about-founder__profile { display: block; width: fit-content; margin-top: 10px; }

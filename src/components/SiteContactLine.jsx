@@ -1,7 +1,7 @@
 import React from "react";
 import { SITE } from "@/lib/site";
 import WhatsAppLink from "@/components/WhatsAppLink";
-import InstagramLink from "@/components/InstagramLink";
+import SocialLinks from "@/components/SocialLinks";
 
 export default function SiteContactLine({ showAiLink = false }) {
   return (
@@ -9,9 +9,9 @@ export default function SiteContactLine({ showAiLink = false }) {
       <div className="footer__contact-details">
         <a href={`tel:${SITE.phoneIntl}`}>{SITE.phoneDisplay}</a>
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <InstagramLink location="footer" aria-label="AllInCenter באינסטגרם">Instagram</InstagramLink>
         {showAiLink ? <a href="/ai">ייעוץ AI ואוטומציה</a> : null}
       </div>
+      <SocialLinks className="social-links footer__social" location="footer" showFounder />
       <WhatsAppLink className="footer__whatsapp" location="footer">
         WhatsApp
       </WhatsAppLink>

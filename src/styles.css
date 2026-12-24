@@ -6563,8 +6563,9 @@ p {
 }
 
 /* Instagram links */
-.footer__contact-details .instagram-link { display: inline-flex; align-items: center; gap: 6px; }
-.footer__contact-details .instagram-link svg { flex: none; }
+.social-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.footer__social { justify-content: center; }
+.footer__social a:hover { color: var(--violet-deep); }
 .instagram-follow {
   display: inline-flex;
   align-items: center;

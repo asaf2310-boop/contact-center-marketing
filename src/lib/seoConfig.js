@@ -36,6 +36,8 @@ export const organizationSchema = {
   },
   sameAs: [
     "https://www.google.com/search?kgmid=/g/11nvs68ph0&q=AllInCenter",
+    SITE.linkedin,
+    SITE.facebook,
     SITE.instagram,
   ],
 };
@@ -48,6 +50,7 @@ export const founderSchema = {
   image: `${SITE.url}/assets/asaf-ariely.png`,
   jobTitle: "מייסד AllInCenter ומנהל Customer Experience, Operations & AI",
   worksFor: { "@id": orgId },
+  sameAs: [SITE.founderLinkedin],
   knowsAbout: [
     "Customer Experience",
     "Operations",

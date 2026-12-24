@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowLeft } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import SocialLinks, { ProfileLink } from "@/components/SocialLinks";
 import { SITE } from "@/lib/site";
 import "@/about-page.css";
 
@@ -91,6 +92,7 @@ export default function About() {
                 <a href={`tel:${SITE.phoneIntl}`}>{SITE.phoneDisplay}</a>
                 {" · "}
                 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                <SocialLinks className="social-links about-entity__social" location="about" />
               </dd>
             </div>
           </dl>
@@ -138,6 +140,7 @@ export default function About() {
             <a className="about-founder__link" href="/ai">
               הכירו את תחום ה-AI והאוטומציה <ArrowLeft size={17} aria-hidden="true" />
             </a>
+            <ProfileLink className="about-founder__link about-founder__profile" profile="founder" location="about-founder">הפרופיל של אסף ב-LinkedIn</ProfileLink>
           </div>
         </section>
 
