@@ -291,6 +291,15 @@ p {
   mix-blend-mode: multiply;
 }
 
+/* Transparent logos: the white halo is invisible on light pages and keeps the logo readable
+   in browsers that force dark mode and ignore "only light" above. */
+.nav__brand img[src*="logo-clear"],
+.footer__brand img[src*="logo-clear"],
+.footer__partner img {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #fff);
+}
+
 .nav__brand b {
   color: #0b78b6;
 }
@@ -4436,6 +4445,18 @@ p {
 .home-editorial main .btn { min-height: 46px; border-radius: 7px; box-shadow: none; }
 .home-editorial main .btn--primary { border-color: #049ed8; background: var(--home-cyan); color: #081625; }
 .home-editorial main .btn--primary:hover { background: #18baf2; transform: translateY(-1px); }
+/* Same dark text on cyan, painted as a background so that forced dark mode does not lighten it.
+   Must stay after the :hover rule, whose background shorthand would reset the clip. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .home-editorial main .btn--primary,
+  .home-editorial main .btn--primary:hover {
+    color: transparent;
+    background-image: linear-gradient(#081625, #081625), none;
+    -webkit-background-clip: text, border-box;
+    background-clip: text, border-box;
+  }
+  .home-editorial main .btn--primary svg { color: #081625; }
+}
 .home-editorial main .btn--ghost { border-color: rgba(34,23,64,.22); background: transparent; color: var(--home-ink); }
 .home-editorial main .btn--ghost:hover { border-color: var(--home-violet); background: rgba(112,36,196,.04); }
 .home-editorial a:focus-visible { outline: 3px solid rgba(8,174,234,.5); outline-offset: 3px; }
@@ -4447,7 +4468,7 @@ p {
 .home-editorial .home-hero__eyebrow { display: inline-flex; padding-bottom: 11px; border-bottom: 2px solid var(--home-purple); color: #5f298f; font-size: .82rem; font-weight: 900; letter-spacing: .02em; }
 .home-editorial .home-hero h1 { max-width: 600px; margin-top: 25px; color: var(--home-ink); font-size: clamp(3.5rem,4vw,4.6rem); line-height: .98; letter-spacing: -.07em; }
 .home-editorial .home-hero h1 span { background: none; color: var(--home-violet); }
-.home-editorial .home-hero__copy > .reveal > p:not(.home-proof):not(.home-entity-blurb) { max-width: 560px; margin-top: 28px; color: #514960; font-size: 1.17rem; line-height: 1.8; }
+.home-editorial .home-hero__copy > .reveal > p:not(.home-proof):not(.home-entity-blurb) { max-width: 560px; margin-top: 28px; color: #c8c1d5; font-size: 1.17rem; line-height: 1.8; }
 .home-editorial .home-entity-blurb {
   max-width: 540px;
   margin-top: 16px;
@@ -4515,7 +4536,7 @@ p {
 .home-editorial .operations-panel__timeline span:nth-child(3) { width: 15%; }
 .home-editorial .operations-panel__capabilities { display: grid; align-content: start; border-top: 1px solid rgba(48,34,80,.12); }
 .home-editorial .operations-panel__capabilities > div { display: grid; grid-template-columns: 25px 1fr auto; gap: 8px; align-items: center; min-height: 40px; border-bottom: 1px solid rgba(48,34,80,.12); color: #352c48; font-size: .82rem; font-weight: 750; }
-.home-editorial .operations-panel__capabilities small { color: #8a8099; font-size: .62rem; direction: ltr; }
+.home-editorial .operations-panel__capabilities small { color: #6b6280; font-size: .62rem; direction: ltr; }
 .home-editorial .operations-panel__capabilities svg { color: var(--home-violet); }
 .home-editorial .editorial-product__copy .editorial-index { display: block; margin-bottom: 25px; }
 .home-editorial .home-eyebrow { color: var(--home-violet); }
@@ -4530,17 +4551,18 @@ p {
 .home-editorial .home-section-head--light h2 { color: white; }
 .home-editorial .home-section-head--light p { color: #c8c1d5; }
 .home-editorial .home-section-head--light .editorial-index { color: #39c8f5; }
+.home-editorial .contact-section__copy .editorial-index { color: #c48af5; }
 .home-editorial .home-flow { display: grid; grid-template-columns: repeat(6,1fr); gap: 0; margin-top: 66px; border-top: 1px solid rgba(255,255,255,.18); direction: rtl; }
 .home-editorial .home-flow__step { position: relative; min-width: 0; min-height: 154px; padding: 24px 18px; border-left: 1px solid rgba(255,255,255,.18); justify-items: start; text-align: right; }
 .home-editorial .home-flow__step:last-child { border-left: 0; }
-.home-editorial .home-flow__step small { color: #80778e; font-size: .66rem; }
+.home-editorial .home-flow__step small { color: #a79fb6; font-size: .66rem; }
 .home-editorial .home-flow__step span { width: 42px; height: 42px; border: 0; border-radius: 7px; background: rgba(8,174,234,.12); box-shadow: none; color: #39c8f5; }
 .home-editorial .home-flow__step strong { margin-top: auto; color: white; }
 
 .home-editorial .home-services-preview { padding: 112px 0; border-top: 0; }
 .home-editorial .home-service-list { margin-top: 70px; border-top: 1px solid var(--home-line); }
 .home-editorial .home-service-list article { display: grid; grid-template-columns: 48px 42px minmax(0,1fr) 42px; gap: 24px; align-items: center; padding: 31px 6px; border-bottom: 1px solid var(--home-line); }
-.home-editorial .home-service-list article > span { color: #8d8498; font-size: .72rem; font-weight: 900; }
+.home-editorial .home-service-list article > span { color: #6b6280; font-size: .72rem; font-weight: 900; }
 .home-editorial .home-service-list article > svg { color: var(--home-violet); }
 .home-editorial .home-service-list h3 { color: var(--home-ink); font-size: 1.35rem; }
 .home-editorial .home-service-list p { margin-top: 5px; color: #675f72; line-height: 1.65; }
@@ -6662,6 +6684,7 @@ p {
 .home-editorial .editorial-product__visual { box-shadow: 0 24px 60px -32px rgba(37, 24, 67, .28); }
 .home-editorial .editorial-product__visual img { aspect-ratio: 16/10; object-fit: cover; object-position: top; }
 .home-editorial .operations-panel { aspect-ratio: 16/10; }
+@media (max-width: 700px) { .home-editorial .operations-panel { aspect-ratio: auto; } }
 .home-editorial .editorial-product__copy .home-eyebrow { font-weight: 800; }
 .home-editorial .editorial-product__badge {
   display: inline-block;

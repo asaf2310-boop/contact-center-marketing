@@ -59,7 +59,7 @@ export default function Pricing() {
       {/* ניווט מינימלי */}
       <header className="lp-nav">
         <a className="nav__brand" href="/">
-          <img src="/assets/allincenter-logo.png" alt="AllInCenter" />
+          <img src="/assets/allincenter-logo-clear.png" alt="AllInCenter" />
           <span>
             All<b>In</b>Center
           </span>
@@ -178,7 +178,7 @@ export default function Pricing() {
       <footer className="footer">
         <div className="footer__inner">
           <div className="footer__brand">
-            <img src="/assets/allincenter-logo.png" alt="AllInCenter" />
+            <img src="/assets/allincenter-logo-clear.png" alt="AllInCenter" />
             <div>
               <strong>AllInCenter</strong>
               <small>Connect · Manage · Grow</small>

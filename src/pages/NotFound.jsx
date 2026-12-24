@@ -7,7 +7,7 @@ export default function NotFoundPage() {
       <div className="bg-aurora" aria-hidden="true" />
       <header className="lp-nav">
         <a className="nav__brand" href="/">
-          <img src="/assets/allincenter-logo.png" alt="AllInCenter" width="44" height="44" />
+          <img src="/assets/allincenter-logo-clear.png" alt="AllInCenter" width="44" height="44" />
           <span>
             All<b>In</b>Center
           </span>
