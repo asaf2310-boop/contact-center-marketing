@@ -14,7 +14,7 @@ export default function CaseStudies() {
       <SiteHeader />
       <main>
         <section className="stock-hero case-hero case-hero--hub" aria-labelledby="cases-title">
-          <Breadcrumbs items={[["בית", "/"], ["מקרי לקוח"]]} />
+          <Breadcrumbs items={[["בית", "/"], ["מקרי לקוח ופרויקטים"]]} />
           <div className="stock-hero__copy">
             <p className="stock-hero__eyebrow">שני מקרי לקוח ופרויקט אחד מהשטח</p>
             <h1 id="cases-title">מערכות שעובדות<br />בשטח</h1>

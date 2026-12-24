@@ -194,7 +194,7 @@ function caseStudySeo(item) {
     jsonLd: graph([
       { "@type": "WebPage", "@id": `${url}#webpage`, url, name: title, description, inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
       { "@type": "Article", "@id": `${url}#article`, headline, description, image: ogImageFor(path), mainEntityOfPage: { "@id": `${url}#webpage` }, publisher: { "@id": orgId }, author: { "@id": founderId }, inLanguage: SITE.language },
-      breadcrumbSchema(url, [["בית", "/"], ["מקרי לקוח", "/case-studies"], [item.client, path]]),
+      breadcrumbSchema(url, [["בית", "/"], ["מקרי לקוח ופרויקטים", "/case-studies"], [item.client, path]]),
       faqSchema(url, item.faqs),
     ]),
   };
@@ -737,7 +737,7 @@ export const routeSeo = {
     twitterCard: "summary_large_image",
     jsonLd: graph([
       { "@type": "CollectionPage", "@id": `${CASES_URL}#webpage`, url: CASES_URL, name: CASES_TITLE, description: CASES_DESCRIPTION, inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
-      breadcrumbSchema(CASES_URL, [["בית", "/"], ["מקרי לקוח", "/case-studies"]]),
+      breadcrumbSchema(CASES_URL, [["בית", "/"], ["מקרי לקוח ופרויקטים", "/case-studies"]]),
       { "@type": "ItemList", "@id": `${CASES_URL}#itemlist`, name: "מקרי לקוח ופרויקטים של AllInCenter", itemListElement: caseStudies.map((item, index) => ({ "@type": "ListItem", position: index + 1, name: item.seo.headline, url: `${SITE.url}${caseStudyHref(item.slug)}` })) },
     ]),
   },

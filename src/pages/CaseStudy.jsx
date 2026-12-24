@@ -80,7 +80,7 @@ export default function CaseStudy() {
       <SiteHeader />
       <main>
         <section className="stock-hero case-hero" aria-labelledby="case-title">
-          <Breadcrumbs items={[["בית", "/"], ["מקרי לקוח", "/case-studies"], [item.client]]} />
+          <Breadcrumbs items={[["בית", "/"], ["מקרי לקוח ופרויקטים", "/case-studies"], [item.client]]} />
           <div className="stock-hero__copy">
             <p className="stock-hero__eyebrow">{item.kind} · {item.field}</p>
             <h1 id="case-title">{item.title} <span>{item.titleAccent}</span></h1>
