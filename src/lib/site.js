@@ -11,6 +11,7 @@ export const SITE = {
   instagram: "https://www.instagram.com/allincenter.co.il/",
   linkedin: "https://www.linkedin.com/company/allincenter",
   facebook: "https://www.facebook.com/people/Allincenter-Digital-Solutions/61592185584814/",
+  youtube: "https://www.youtube.com/@AllInCenter",
   founderLinkedin: "https://www.linkedin.com/in/asaf-ariely-85b557a7",
   instagramHandle: "@allincenter.co.il",
 };

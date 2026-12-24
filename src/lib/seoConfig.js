@@ -40,6 +40,7 @@ export const organizationSchema = {
     SITE.linkedin,
     SITE.facebook,
     SITE.instagram,
+    SITE.youtube,
   ],
 };
 

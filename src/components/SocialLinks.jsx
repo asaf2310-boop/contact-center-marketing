@@ -5,6 +5,7 @@ import InstagramLink from "@/components/InstagramLink";
 const profiles = {
   linkedin: { href: SITE.linkedin, text: "LinkedIn", label: "AllInCenter בלינקדאין" },
   facebook: { href: SITE.facebook, text: "Facebook", label: "AllInCenter בפייסבוק" },
+  youtube: { href: SITE.youtube, text: "YouTube", label: "ערוץ AllInCenter ב-YouTube" },
   founder: { href: SITE.founderLinkedin, text: "אסף אריאלי ב-LinkedIn" },
 };
 
@@ -32,6 +33,7 @@ export default function SocialLinks({ location, className = "social-links", show
       <ProfileLink profile="linkedin" location={location} />
       <ProfileLink profile="facebook" location={location} />
       <InstagramLink location={location} showIcon={false} aria-label="AllInCenter באינסטגרם" />
+      <ProfileLink profile="youtube" location={location} />
       {showFounder ? <ProfileLink profile="founder" location={location} /> : null}
     </span>
   );
