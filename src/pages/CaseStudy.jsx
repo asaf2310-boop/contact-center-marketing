@@ -56,7 +56,7 @@ export default function CaseStudy() {
             ))}
             <div>
               <dt>עמוד המערכת</dt>
-              <dd><a href={system.href}>{system.label}</a>{item.systemNote ? <> <WithTodos>{item.systemNote}</WithTodos></> : null}</dd>
+              <dd><a href={system.href}>{system.label}</a></dd>
             </div>
           </dl>
         </section>
@@ -78,17 +78,14 @@ export default function CaseStudy() {
                 <li key={title}><Check size={17} aria-hidden="true" /><div><h3>{title}</h3><p><WithTodos>{text}</WithTodos></p></div></li>
               ))}
             </ul>
-            {built.wideShots ? (
+            {built.shots || built.wideShots ? (
               <div>
-                {built.wideShots.map((shot) => <CaseScreen key={shot.src} {...shot} />)}
-                <p className="case-note">{built.shotsNote}</p>
-              </div>
-            ) : null}
-            {built.shots ? (
-              <div>
-                <div className="stock-phones">
-                  {built.shots.map((shot) => <CasePhone key={shot.src} {...shot} />)}
-                </div>
+                {built.wideShots?.map((shot) => <CaseScreen key={shot.src} {...shot} />)}
+                {built.shots ? (
+                  <div className="stock-phones">
+                    {built.shots.map((shot) => <CasePhone key={shot.src} {...shot} />)}
+                  </div>
+                ) : null}
                 <p className="case-note">{built.shotsNote}</p>
               </div>
             ) : null}

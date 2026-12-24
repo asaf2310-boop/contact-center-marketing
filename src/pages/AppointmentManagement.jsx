@@ -180,7 +180,7 @@ export default function AppointmentManagement() {
             <span className="editorial-index">06 / IN PRACTICE</span>
             <h2 id="trust-title">מערכות שעובדות אצל עסקים אמיתיים</h2>
             <p>פתרונות AllInCenter כבר משמשים עסקים לניהול תורים, לקוחות והעבודה השוטפת. המערכת מותאמת לתהליך הקיים: קביעת תור אונליין, יומן מרכזי והמשך הטיפול בלקוח. אפשר לראות את <a href="/pricing">החבילה השנתית במחירון</a> או להתחיל מ<a href="/systems">שאר המערכות</a>.</p>
-            <p>דוגמה מהשטח: <a href="/case-studies/clinic-appointments">מערכת התורים של הקליניקה של עומר שלגי</a>, שבה המטופלים קובעים תור בעצמם.</p>
+            <p>דוגמה מהשטח: <a href="/case-studies/clinic-appointments">מערכת התורים של הוליסטיק, הקליניקה של עומר שלגי</a>, שבה המטופלים קובעים תור בעצמם.</p>
           </div>
         </section>
 

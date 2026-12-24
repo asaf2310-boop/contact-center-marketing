@@ -70,34 +70,3 @@ export function CaseMediaSlot({ file, width, height, alt, todo, ready = false, t
     </div>
   );
 }
-
-// Schematic of the two Padel Crew mechanisms. A diagram, not a screenshot, and captioned as such.
-export function PadelDiagram() {
-  return (
-    <div
-      className="case-diagram"
-      role="img"
-      aria-label="תרשים: שחקן קבוע יורד מהמשחק, והראשון ברשימת ההמתנה נכנס במקומו אוטומטית. במשחק עצמו אומרים את הנקודה, והתוצאה מתעדכנת ומוקראת."
-    >
-      <div className="case-diagram__panel" aria-hidden="true">
-        <strong>משחק קבוע</strong>
-        <ul>
-          <li><i />שחקן קבוע</li>
-          <li><i />שחקן קבוע</li>
-          <li><i />שחקן קבוע</li>
-          <li className="is-out"><i />שחקן קבוע <em>ירד</em></li>
-          <li className="is-in"><i />ראשון בהמתנה <em>נכנס אוטומטית</em></li>
-        </ul>
-      </div>
-      <div className="case-diagram__panel case-diagram__panel--voice" aria-hidden="true">
-        <strong>ספירה בקול</strong>
-        <div className="case-diagram__wave">{[10, 22, 34, 18, 40, 26, 14, 30, 20, 9].map((height, index) => <span key={index} style={{ height }} />)}</div>
-        <ol>
-          <li>אומרים את הנקודה</li>
-          <li>התוצאה מתעדכנת</li>
-          <li>התוצאה מוקראת</li>
-        </ol>
-      </div>
-    </div>
-  );
-}

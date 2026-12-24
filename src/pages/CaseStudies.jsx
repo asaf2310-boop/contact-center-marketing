@@ -43,7 +43,7 @@ export default function CaseStudies() {
               </div>
             </article>
           ))}
-          <p className="case-note">צילומי המסך הם מסביבות הדגמה, עם נתונים לדוגמה. האיור של Padel Crew הוא תרשים להמחשה.</p>
+          <p className="case-note">צילומי המסך הם מסביבות הדגמה, עם נתונים לדוגמה.</p>
         </section>
 
         <section className="appointment-conversion case-conversion" aria-labelledby="cases-cta-title">
