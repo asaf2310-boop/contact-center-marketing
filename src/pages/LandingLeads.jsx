@@ -13,7 +13,6 @@ import {
   MessageCircle,
   ShieldCheck,
   Sparkles,
-  Star,
   UserRound,
   Users,
   Zap,
@@ -151,8 +150,6 @@ const faqItems = [
       "ברוב המקרים כן. מעבירים לקוחות, תורים ונתונים רלוונטיים כדי שלא תתחילו מאפס ותשמרו על רצף מול הלקוחות.",
   },
 ];
-
-const logoPlaceholders = ["לוגו לקוח", "לוגו לקוח", "לוגו לקוח", "לוגו לקוח", "לוגו לקוח"];
 
 function ProductMock({ kind }) {
   if (kind === "dashboard") {
@@ -394,57 +391,6 @@ export default function LandingLeads() {
               </Reveal>
             ))}
           </div>
-        </section>
-
-        <section className="lp-social" aria-labelledby="lp-social-title">
-          <Reveal>
-            <div className="section__head lp-section-head">
-              <span className="kicker">אמון והוכחות</span>
-              <h2 id="lp-social-title">
-                עסקים שרוצים <span className="gradient-text">פחות בלגן ויותר תוצאות</span>
-              </h2>
-            </div>
-          </Reveal>
-          <Reveal delay={80}>
-            <div className="lp-logos" aria-label="מקום ללוגואים של לקוחות">
-              {logoPlaceholders.map((label, index) => (
-                <div key={`${label}-${index}`} className="lp-logo-slot">
-                  {label}
-                </div>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal delay={120}>
-            <div className="lp-quote">
-              <div className="lp-quote__stars" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} size={18} fill="currentColor" />
-                ))}
-              </div>
-              <p>
-                &ldquo;סוף סוף הפסקתי לרדוף אחרי תורים בוואטסאפ. הכל במקום אחד — והלקוחות
-                פשוט מגיעים.&rdquo;
-              </p>
-              <div className="lp-quote__meta">
-                <strong>המלצת לקוח</strong>
-                <span>מקום לשם + תחום העסק</span>
-              </div>
-              <div className="lp-quote__stats">
-                <div>
-                  <strong>—</strong>
-                  <span>עסקים פעילים</span>
-                </div>
-                <div>
-                  <strong>★ —</strong>
-                  <span>Google Reviews</span>
-                </div>
-                <div>
-                  <strong>—</strong>
-                  <span>ביקורות לקוחות</span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
         </section>
 
         <section className="lp-faq" aria-labelledby="lp-faq-title">

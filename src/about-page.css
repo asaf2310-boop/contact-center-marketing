@@ -78,7 +78,7 @@
 .about-page .about-arch__bar span:nth-child(1) { background: #f0c9c9; }
 .about-page .about-arch__bar span:nth-child(2) { background: #ead9a8; }
 .about-page .about-arch__bar span:nth-child(3) { background: #cde6cf; }
-.about-page .about-arch__bar small { margin-left: auto; color: #8a8298; font-size: .68rem; font-weight: 700; }
+.about-page .about-arch__bar small { margin-left: auto; color: #665e76; font-size: .68rem; font-weight: 700; }
 .about-page .about-arch ol {
   display: grid;
   gap: 0;
