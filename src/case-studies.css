@@ -263,3 +263,5 @@
   .yt-section { grid-template-columns: minmax(0, 1fr); }
   .yt-section__copy { order: -1; }
 }
+
+.page.case-page .appointment-faq summary span { color: #6321aa; }

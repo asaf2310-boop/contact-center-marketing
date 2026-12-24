@@ -173,7 +173,7 @@ export default function InventoryManagement() {
             <span className="editorial-index">07 / MORE</span>
             <h2 id="inventory-status-title">עוד ממערכות AllInCenter</h2>
             <p>AllInCenter מפתחת מערכות ניהול לעסקים בישראל. המערכות הפעילות כיום הן <a href="/appointment-management">מערכת ניהול תורים</a>, <a href="/restaurant-reservations">מערכת הזמנות למסעדות</a> ו<a href="/optistock">OptiStock לניהול מלאי בחנויות אופטיקה</a>, ואפשר לראות את כולן ב<a href="/systems">עמוד המערכות</a>. ולקראת סוף השנה יש גם <a href="/guides/year-end-inventory-count">מדריך לספירת מלאי</a>. לתהליכים שחוזרים על עצמם בעסק יש גם <a href="/ai">אוטומציה ו-AI לעסקים</a>.</p>
-            <p>דוגמה מהשטח: <a href="/case-studies/optilens-stock">איך חנות האופטיקה אופטילנס התחילה לנהל מלאי עם OptiStock</a>.</p>
+            <p>דוגמה מהשטח: <a href="/case-studies/optilens-stock">איך חנות האופטיקה אופטילנס עברה מרשימות ידניות ל-OptiStock</a>.</p>
           </div>
         </section>
 
