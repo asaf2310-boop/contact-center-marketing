@@ -4,8 +4,15 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import InstagramLink from "@/components/InstagramLink";
+import CaseReview from "@/components/CaseReview";
+import FaqList from "@/components/FaqList";
+import { PriceLine } from "@/components/AppointmentSections";
+import { therapistFaqs } from "@/data/appointmentPageFaqs";
+import { getCaseStudy } from "@/data/caseStudies";
+import "@/case-studies.css";
 
 const demoHref = "/demo/appointments/booking";
+const holistic = getCaseStudy("clinic-appointments");
 
 const problems = [
   ["לקוח שואל אילו שעות פנויות", "עונים עם כמה אפשרויות, ואז מחכים לתשובה."],
@@ -26,14 +33,6 @@ const audiences = [
   "מעסים",
   "מקצועות טיפוליים",
   "נותני שירות שעובדים בפגישות",
-];
-
-const faqs = [
-  ["מהי מערכת זימון תורים למטפלים?", "מערכת שמאפשרת ללקוחות לקבוע תור אונליין, ולמטפל או לקליניקה לנהל זמינות ויומן במקום אחד. היא מסדרת את קביעת הפגישות, ולא מחליפה תיק רפואי או תיעוד טיפולי."],
-  ["האם הלקוחות יכולים לקבוע תור בעצמם?", "כן. הלקוח בוחר שירות ומועד פנוי מתוך הזמינות, בלי לחכות לתשובה על כל שעה."],
-  ["האם אפשר לקבוע זמינות מראש?", "כן. מגדירים מתי ניתן לקבוע תור, והלקוח רואה רק מועדים פנויים."],
-  ["האם המערכת מתאימה גם לקליניקה קטנה?", "כן. היא מתאימה למטפל עצמאי ולקליניקה קטנה שעובדת לפי פגישות, ורוצה יומן מסודר במקום תיאום בהודעות."],
-  ["איך מתחילים להשתמש במערכת?", "אפשר קודם לנסות את הדמו ולראות איך לקוח קובע תור. אחר כך בודקים יחד איך להתאים זמינות ושירותים ליומן שלכם."],
 ];
 
 export default function TherapistClinicAppointments() {
@@ -99,9 +98,18 @@ export default function TherapistClinicAppointments() {
           </div>
         </section>
 
+        <section className="therapist-section therapist-section--rule" aria-labelledby="therapist-proof-title">
+          <div className="appointment-section-heading">
+            <span className="editorial-index">06 / IN PRACTICE</span>
+            <h2 id="therapist-proof-title">כך זה עובד בהוליסטיק</h2>
+            <p>בקליניקה של עומר שלגי המטופלים בוחרים טיפול, מיקום ושעה פנויה, והקליניקה מאשרת. <a href="/case-studies/clinic-appointments">לסיפור המלא של הוליסטיק</a></p>
+          </div>
+          <CaseReview {...holistic.result.review} showScore />
+        </section>
+
         <section className="therapist-section therapist-section--rule" aria-labelledby="therapist-demo-title">
           <div className="appointment-section-heading">
-            <span className="editorial-index">06 / DEMO</span>
+            <span className="editorial-index">07 / DEMO</span>
             <h2 id="therapist-demo-title">רוצים לראות איך זה מרגיש ללקוח?</h2>
             <p>אפשר לפתוח את ההדגמה ולעבור את הקביעה כמו לקוח: לבחור שירות, לראות מועדים פנויים ולשמור תור. הנתונים שם לדוגמה, ונשמרים רק בדפדפן.</p>
           </div>
@@ -112,16 +120,17 @@ export default function TherapistClinicAppointments() {
 
         <section className="therapist-section therapist-section--rule" aria-labelledby="therapist-links-title">
           <div className="appointment-section-heading">
-            <span className="editorial-index">07 / MORE</span>
+            <span className="editorial-index">08 / MORE</span>
             <h2 id="therapist-links-title">זה חלק ממערכת התורים, לא מערכת נפרדת</h2>
-            <p>העמוד הזה מתמקד במטפלים ובקליניקות. כדי לראות את שאר היכולות, אפשר לקרוא על <a href="/appointment-management">מערכת ניהול תורים</a> של AllInCenter. לפני שבוחרים, יש גם מדריך: <a href="/guides/how-to-choose-appointment-system">איך לבחור מערכת ניהול תורים</a>. דוגמה מקליניקה פעילה: <a href="/case-studies/clinic-appointments">מערכת התורים של הקליניקה של עומר שלגי</a>.</p>
+            <p>העמוד הזה מתמקד במטפלים ובקליניקות. כדי לראות את שאר היכולות, אפשר לקרוא על <a href="/appointment-management">מערכת ניהול תורים</a> של AllInCenter. לפני שבוחרים, יש גם מדריך: <a href="/guides/how-to-choose-appointment-system">איך לבחור מערכת ניהול תורים</a>. מתלבטים בין מודלים? קראו על <a href="/independent-appointment-system-vs-platform">מערכת עצמאית מול פלטפורמת תורים</a>.</p>
           </div>
         </section>
 
         <section className="appointment-conversion" aria-labelledby="therapist-cta-title">
-          <span className="editorial-index">08 / NEXT STEP</span>
+          <span className="editorial-index">09 / NEXT STEP</span>
           <h2 id="therapist-cta-title">רוצים לראות אם זה מתאים ליומן שלכם?</h2>
           <p>מתאימים את הזמינות, השירותים ותהליך הקביעה לדרך שבה אתם עובדים, בלי לכפות על כל קליניקה את אותו סדר יום. אפשר לנסות את ההדגמה, או לדבר איתנו ולבדוק את היומן שלכם.</p>
+          <PriceLine />
           <div className="appointment-actions">
             <a className="btn btn--primary" href={demoHref} target="_blank" rel="noreferrer nofollow">לנסות את הדמו <ArrowLeft size={18} /></a>
             <WhatsAppLink className="appointment-conversion__guide" location="therapist-clinic-appointments" message="היי, אשמח לשמוע על מערכת זימון תורים למטפלים וקליניקות">דברו איתנו ב-WhatsApp</WhatsAppLink>
@@ -132,14 +141,10 @@ export default function TherapistClinicAppointments() {
 
         <section className="appointment-faq" aria-labelledby="therapist-faq-title">
           <div className="appointment-section-heading">
-            <span className="editorial-index">09 / FAQ</span>
+            <span className="editorial-index">10 / FAQ</span>
             <h2 id="therapist-faq-title">שאלות לפני שמתחילים</h2>
           </div>
-          <div className="appointment-faq__list">
-            {faqs.map(([question, answer], index) => (
-              <details key={question}><summary><span>{String(index + 1).padStart(2, "0")}</span>{question}</summary><p>{answer}</p></details>
-            ))}
-          </div>
+          <FaqList faqs={therapistFaqs} />
         </section>
       </main>
       <SiteFooter />

@@ -1,10 +1,11 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import { ArrowLeft, Check, Star, X } from "lucide-react";
+import { ArrowLeft, Check, X } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import CaseReview from "@/components/CaseReview";
 import FaqList from "@/components/FaqList";
 import WithTodos from "@/components/WithTodos";
 import CaseCards, { CaseVisual } from "@/components/CaseCards";
@@ -52,17 +53,7 @@ function CaseResult({ metrics, points, compare, review }) {
           <CompareList title="היום" items={compare.after} icon={Check} className="case-compare__after" />
         </div>
       ) : null}
-      {review ? (
-        <figure className="case-review">
-          <div className="case-review__stars" role="img" aria-label={`דירוג ${review.stars} מתוך 5 כוכבים בביקורת Google`}>
-            {Array.from({ length: 5 }, (_, index) => (
-              <Star key={index} size={26} aria-hidden="true" className={index < review.stars ? "is-on" : undefined} />
-            ))}
-          </div>
-          <p>{review.text}</p>
-          <figcaption>{review.by}</figcaption>
-        </figure>
-      ) : null}
+      {review ? <CaseReview {...review} /> : null}
     </>
   );
 }

@@ -216,6 +216,8 @@ for (const loc of [
   "https://www.allincenter.co.il/about",
   "https://www.allincenter.co.il/appointment-management",
   "https://www.allincenter.co.il/appointment-system-therapists-clinics",
+  "https://www.allincenter.co.il/appointment-system-hair-beauty-salons",
+  "https://www.allincenter.co.il/independent-appointment-system-vs-platform",
   "https://www.allincenter.co.il/restaurant-reservations",
   "https://www.allincenter.co.il/inventory-management",
   "https://www.allincenter.co.il/guides",

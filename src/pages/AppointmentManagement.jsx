@@ -87,7 +87,7 @@ export default function AppointmentManagement() {
             </div>
             <div>
               <dt>לפני שבוחרים מערכת</dt>
-              <dd><a href="/guides/how-to-choose-appointment-system">מדריך: 8 דברים שכדאי לבדוק</a></dd>
+              <dd><a href="/guides/how-to-choose-appointment-system">מדריך: 8 דברים שכדאי לבדוק</a><br /><a href="/independent-appointment-system-vs-platform">מערכת עצמאית מול פלטפורמה</a></dd>
             </div>
           </dl>
         </section>
@@ -171,7 +171,7 @@ export default function AppointmentManagement() {
           </div>
           <div className="appointment-adaptation">
             <h3>המערכת מתאימה את עצמה לעסק.</h3>
-            <p>מתאימים את השירותים, זמני הפעילות, אופן קביעת התורים ופעולות ההמשך לתהליך הקיים בעסק. למטפלים ולקליניקות יש גם <a href="/appointment-system-therapists-clinics">עמוד ייעודי לזימון תורים</a>.</p>
+            <p>מתאימים את השירותים, זמני הפעילות, אופן קביעת התורים ופעולות ההמשך לתהליך הקיים בעסק. יש עמודים ייעודיים <a href="/appointment-system-therapists-clinics">למטפלים וקליניקות</a> ו<a href="/appointment-system-hair-beauty-salons">למספרות ומכוני יופי</a>.</p>
           </div>
         </section>
 

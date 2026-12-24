@@ -7,6 +7,7 @@ import { aiConsultingFaqs } from "@/data/aiConsultingFaqs";
 import { optistockFaqs } from "@/data/optistockFaq";
 import { getGuideBySlug } from "@/data/guides";
 import { caseStudies, caseStudyHref } from "@/data/caseStudies";
+import { comparisonFaqs, salonFaqs, therapistFaqs } from "@/data/appointmentPageFaqs";
 import { smCompFaqs } from "@/data/smCompFaqs";
 
 const orgId = `${SITE.url}/#organization`;
@@ -116,6 +117,8 @@ const OG_IMAGES = {
   "/about": "about",
   "/appointment-management": "appointment-management",
   "/appointment-system-therapists-clinics": "appointment-system-therapists-clinics",
+  "/appointment-system-hair-beauty-salons": "appointment-system-hair-beauty-salons",
+  "/independent-appointment-system-vs-platform": "independent-appointment-system-vs-platform",
   "/restaurant-reservations": "restaurant-reservations",
   "/inventory-management": "inventory-management",
   "/optistock": "optistock",
@@ -201,6 +204,17 @@ function caseStudySeo(item) {
 }
 
 const CASES_URL = `${SITE.url}/case-studies`;
+const SALON_PATH = "/appointment-system-hair-beauty-salons";
+const SALON_URL = `${SITE.url}${SALON_PATH}`;
+const SALON_TITLE = "מערכת תורים למספרות ומכוני יופי | AllInCenter";
+const SALON_DESCRIPTION = "מערכת תורים למספרות, לקוסמטיקאיות ולמכוני יופי: הלקוחות בוחרים שירות ושעה פנויה, והיומן מסודר במקום אחד. 900 ₪ לשנה, ללא עלות הקמה.";
+
+const COMPARE_PATH = "/independent-appointment-system-vs-platform";
+const COMPARE_URL = `${SITE.url}${COMPARE_PATH}`;
+const COMPARE_HEADLINE = "מערכת תורים עצמאית או פלטפורמת תורים? השוואה לעסקים בישראל";
+const COMPARE_TITLE = "מערכת תורים עצמאית או פלטפורמת תורים? | AllInCenter";
+const COMPARE_DESCRIPTION = "השוואה בין מערכת תורים עצמאית לפלטפורמת תורים: נתוני לקוחות, מיתוג, תשלום ומה קורה כשעוזבים. למי כל מודל מתאים, ומה לשאול לפני שחותמים.";
+
 const CASES_TITLE = "מקרי לקוח ופרויקטים: מערכות שעובדות בשטח | AllInCenter";
 const CASES_DESCRIPTION = "שני מקרי לקוח ופרויקט אחד מהשטח: מערכת תורים לקליניקה, ניהול מלאי לחנות אופטיקה ואפליקציה לקבוצת הפאדל של המייסד. מה הייתה הבעיה, מה נבנה ואיך זה עובד.";
 const SM_COMP_URL = `${SITE.url}/partners/sm-comp`;
@@ -470,17 +484,7 @@ export const routeSeo = {
       {
         "@type": "FAQPage",
         "@id": `${SITE.url}/appointment-system-therapists-clinics#faq`,
-        mainEntity: [
-          ["מהי מערכת זימון תורים למטפלים?", "מערכת שמאפשרת ללקוחות לקבוע תור אונליין, ולמטפל או לקליניקה לנהל זמינות ויומן במקום אחד. היא מסדרת את קביעת הפגישות, ולא מחליפה תיק רפואי או תיעוד טיפולי."],
-          ["האם הלקוחות יכולים לקבוע תור בעצמם?", "כן. הלקוח בוחר שירות ומועד פנוי מתוך הזמינות, בלי לחכות לתשובה על כל שעה."],
-          ["האם אפשר לקבוע זמינות מראש?", "כן. מגדירים מתי ניתן לקבוע תור, והלקוח רואה רק מועדים פנויים."],
-          ["האם המערכת מתאימה גם לקליניקה קטנה?", "כן. היא מתאימה למטפל עצמאי ולקליניקה קטנה שעובדת לפי פגישות, ורוצה יומן מסודר במקום תיאום בהודעות."],
-          ["איך מתחילים להשתמש במערכת?", "אפשר קודם לנסות את הדמו ולראות איך לקוח קובע תור. אחר כך בודקים יחד איך להתאים זמינות ושירותים ליומן שלכם."],
-        ].map(([name, text]) => ({
-          "@type": "Question",
-          name,
-          acceptedAnswer: { "@type": "Answer", text },
-        })),
+        mainEntity: therapistFaqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
       },
     ]),
   },
@@ -727,6 +731,32 @@ export const routeSeo = {
         ["האם אפשר לחבר את האתר למערכת תורים או ל‑WhatsApp?", "כן. ניתן לחבר את האתר לטופס, לבוט WhatsApp, למערכת תורים או למערכת הזמנות — בהתאם לתהליך העסק."],
         ["למי השירות מתאים?", "לעסקים מקומיים ונותני שירות שלקוחות מחפשים לפי שירות ואזור, ורוצים מסלול ברור מחיפוש לפנייה או הזמנה."],
       ].map(([name,text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+    ]),
+  },
+  [SALON_PATH]: {
+    title: SALON_TITLE,
+    description: SALON_DESCRIPTION,
+    canonical: SALON_URL,
+    ogImage: ogImageFor(SALON_PATH),
+    twitterCard: "summary_large_image",
+    jsonLd: graph([
+      { "@type": "WebPage", "@id": `${SALON_URL}#webpage`, url: SALON_URL, name: SALON_TITLE, description: SALON_DESCRIPTION, inLanguage: SITE.language, isPartOf: { "@id": websiteId }, about: { "@id": `${SALON_URL}#service` } },
+      { "@type": "Service", "@id": `${SALON_URL}#service`, name: "מערכת תורים למספרות ומכוני יופי", description: SALON_DESCRIPTION, provider: { "@id": orgId }, areaServed: SITE.areaServed, url: SALON_URL },
+      breadcrumbSchema(SALON_URL, [["בית", "/"], ["ניהול תורים", "/appointment-management"], ["מספרות ומכוני יופי", SALON_PATH]]),
+      faqSchema(SALON_URL, salonFaqs),
+    ]),
+  },
+  [COMPARE_PATH]: {
+    title: COMPARE_TITLE,
+    description: COMPARE_DESCRIPTION,
+    canonical: COMPARE_URL,
+    ogImage: ogImageFor(COMPARE_PATH),
+    twitterCard: "summary_large_image",
+    jsonLd: graph([
+      { "@type": "WebPage", "@id": `${COMPARE_URL}#webpage`, url: COMPARE_URL, name: COMPARE_TITLE, description: COMPARE_DESCRIPTION, inLanguage: SITE.language, isPartOf: { "@id": websiteId } },
+      { "@type": "Article", "@id": `${COMPARE_URL}#article`, headline: COMPARE_HEADLINE, description: COMPARE_DESCRIPTION, image: ogImageFor(COMPARE_PATH), mainEntityOfPage: { "@id": `${COMPARE_URL}#webpage` }, publisher: { "@id": orgId }, author: { "@id": orgId }, datePublished: "2026-12-24", dateModified: "2026-12-24", inLanguage: SITE.language },
+      breadcrumbSchema(COMPARE_URL, [["בית", "/"], ["ניהול תורים", "/appointment-management"], ["עצמאית או פלטפורמה", COMPARE_PATH]]),
+      faqSchema(COMPARE_URL, comparisonFaqs),
     ]),
   },
   "/case-studies": {

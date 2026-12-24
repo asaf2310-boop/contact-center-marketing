@@ -11,6 +11,7 @@ const products = [
     points: ["הזמנה אונליין", "ניהול יומן ולקוחות", "תזכורות ואוטומציות"],
     href: "/appointment-management",
     cta: "למערכת ניהול תורים לעסקים",
+    links: [["מספרות ומכוני יופי", "/appointment-system-hair-beauty-salons"], ["מטפלים וקליניקות", "/appointment-system-therapists-clinics"], ["עצמאית או פלטפורמה?", "/independent-appointment-system-vs-platform"]],
     image: "/assets/home-appointment-ui.jpg",
     alt: "ממשק מערכת ניהול התורים של AllInCenter",
   },
@@ -155,6 +156,11 @@ export default function SystemsHub() {
                 ) : (
                   <a className="btn btn--ghost" href="/#contact">לבקשת הדגמה <ArrowLeft size={16} /></a>
                 )}
+                {product.links ? (
+                  <p className="systems-product__links">
+                    {product.links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+                  </p>
+                ) : null}
               </div>
               <div className={`systems-product__visual ${product.image ? "" : "systems-product__visual--preview"}`}>
                 {product.image ? (

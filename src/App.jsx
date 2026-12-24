@@ -10,6 +10,8 @@ import AiConsulting from "@/pages/AiConsulting";
 import About from "@/pages/About";
 import AppointmentManagement from "@/pages/AppointmentManagement";
 import TherapistClinicAppointments from "@/pages/TherapistClinicAppointments";
+import SalonAppointments from "@/pages/SalonAppointments";
+import AppointmentComparison from "@/pages/AppointmentComparison";
 import RestaurantReservations from "@/pages/RestaurantReservations";
 import InventoryManagement from "@/pages/InventoryManagement";
 import OptiStock from "@/pages/OptiStock";
@@ -64,6 +66,8 @@ export function AppRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/appointment-management" element={<AppointmentManagement />} />
         <Route path="/appointment-system-therapists-clinics" element={<TherapistClinicAppointments />} />
+        <Route path="/appointment-system-hair-beauty-salons" element={<SalonAppointments />} />
+        <Route path="/independent-appointment-system-vs-platform" element={<AppointmentComparison />} />
         <Route path="/demo/appointments/booking" element={<AppointmentBookingDemo />} />
         <Route path="/demo/appointments/admin" element={<AppointmentAdminDemo />} />
         <Route path="/restaurant-reservations" element={<RestaurantReservations />} />

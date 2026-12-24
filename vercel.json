@@ -158,6 +158,22 @@
       "destination": "/appointment-system-therapists-clinics/index.html"
     },
     {
+      "source": "/appointment-system-hair-beauty-salons",
+      "destination": "/appointment-system-hair-beauty-salons/index.html"
+    },
+    {
+      "source": "/appointment-system-hair-beauty-salons/",
+      "destination": "/appointment-system-hair-beauty-salons/index.html"
+    },
+    {
+      "source": "/independent-appointment-system-vs-platform",
+      "destination": "/independent-appointment-system-vs-platform/index.html"
+    },
+    {
+      "source": "/independent-appointment-system-vs-platform/",
+      "destination": "/independent-appointment-system-vs-platform/index.html"
+    },
+    {
       "source": "/demo/appointments/booking",
       "destination": "/demo/appointments/booking/index.html"
     },

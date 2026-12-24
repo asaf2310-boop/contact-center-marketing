@@ -12,6 +12,8 @@ const urlList = [
   `https://${host}/services`,
   `https://${host}/appointment-management`,
   `https://${host}/appointment-system-therapists-clinics`,
+  `https://${host}/appointment-system-hair-beauty-salons`,
+  `https://${host}/independent-appointment-system-vs-platform`,
   `https://${host}/restaurant-reservations`,
   `https://${host}/guides`,
   `https://${host}/guides/how-to-choose-appointment-system`,
